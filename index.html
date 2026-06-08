@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Magnétostatique &amp; Thermodynamique — Fiche magistrale · Prépa TI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,500;1,9..144,600&family=Manrope:wght@400;500;600;700;800&family=Spectral:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+  :root{
+    --paper:#f4eee2;
+    --paper-2:#fbf8f0;
+    --paper-3:#fdfbf6;
+    --ink:#201b17;
+    --ink-soft:#4a3f36;
+    --muted:#8a7d6d;
+    --line:#e7dcc7;
+    --line-strong:#d6c8ab;
+    --cobalt:#2545c4;
+    --cobalt-deep:#152a7e;
+    --cobalt-soft:#5a78e0;
+    --violet:#6a44c4;
+    --ember:#c5511d;
+    --ember-deep:#8f330e;
+    --ember-soft:#e1804a;
+    --crimson:#a8222f;
+    --gold:#b0822d;
+    --gold-deep:#7c5a16;
+    --jade:#2f7d5b;
+    --jade-deep:#1f5b41;
+    --indigo:#4b46b8;
+    --alert:#b1362b;
+    --accent:var(--cobalt);
+    --accent-deep:var(--cobalt-deep);
+    --accent-2:var(--violet);
+    --maxw:860px;
+    --nav-w:208px;
+    --shadow:0 22px 48px -28px rgba(40,28,12,.55);
+    --shadow-soft:0 10px 26px -18px rgba(40,28,12,.42);
+    --shadow-tiny:0 3px 10px -6px rgba(40,28,12,.4);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1200px 620px at 10% -6%, rgba(37,69,196,.05), transparent 60%),
+      radial-gradient(1100px 640px at 94% 3%, rgba(197,81,29,.06), transparent 60%),
+      var(--paper);
+    color:var(--ink);
+    font-family:'Spectral',Georgia,'Times New Roman',serif;
+    font-size:18px;line-height:1.68;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+    counter-reset:figc exc;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:9998;opacity:.03;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* progress + topbar */
+  .progress{position:fixed;top:0;left:0;right:0;height:3px;background:transparent;z-index:10001;}
+  .progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--cobalt),var(--violet) 48%,var(--ember));transition:width .08s linear;}
+  .topbar{
+    position:fixed;top:0;left:0;right:0;z-index:10000;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:10px 22px;background:rgba(248,244,236,.82);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);transform:translateY(-110%);transition:transform .3s ease;
+  }
+  .topbar.visible{transform:translateY(0);}
+  .topbar .tb-brand{font-family:'Manrope',sans-serif;font-weight:800;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);}
+  .topbar .tb-current{font-family:'Spectral',serif;font-style:italic;font-size:14.5px;color:var(--muted);}
+  .topbar .tb-current b{color:var(--accent-deep);font-style:normal;font-weight:600;}
+
+  /* side nav */
+  .sidenav{position:fixed;top:50%;left:24px;transform:translateY(-50%);z-index:9000;width:var(--nav-w);display:none;}
+  .sidenav .sn-group{margin-bottom:16px;}
+  .sidenav .sn-title{font-family:'Manrope',sans-serif;font-weight:800;font-size:10px;letter-spacing:.16em;text-transform:uppercase;margin:0 0 7px;padding-left:14px;}
+  .sidenav .sn-group.m .sn-title{color:var(--cobalt-deep);}
+  .sidenav .sn-group.t .sn-title{color:var(--ember-deep);}
+  .sidenav a{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--muted);font-family:'Manrope',sans-serif;font-size:12px;font-weight:600;padding:4px 0 4px 14px;border-left:2px solid var(--line);transition:all .18s;line-height:1.25;}
+  .sidenav a .sn-dot{width:5px;height:5px;border-radius:50%;background:var(--line-strong);flex:0 0 auto;transition:all .18s;}
+  .sidenav a:hover{color:var(--ink-soft);}
+  .sidenav a.active{color:var(--accent-deep);border-left-color:var(--accent);font-weight:700;}
+  .sidenav a.active .sn-dot{background:var(--accent);transform:scale(1.7);}
+  .sidenav .sn-group.m a.active{--accent:var(--cobalt);--accent-deep:var(--cobalt-deep);}
+  .sidenav .sn-group.t a.active{--accent:var(--ember);--accent-deep:var(--ember-deep);}
+
+  .totop{position:fixed;bottom:26px;right:26px;z-index:9000;width:46px;height:46px;border-radius:50%;border:1px solid var(--line-strong);background:var(--paper-2);color:var(--ink-soft);display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow-soft);opacity:0;pointer-events:none;transition:opacity .3s,transform .2s;font-size:20px;}
+  .totop.visible{opacity:1;pointer-events:auto;}
+  .totop:hover{transform:translateY(-3px);}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 26px;}
+  .wide{max-width:1000px;}
+
+  /* ============ COVER (dark, dramatic) ============ */
+  .cover{position:relative;overflow:hidden;background:#16130f;color:#f3 ede1;padding:96px 0 56px;}
+  .cover{color:#f4eee1;}
+  .cover::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(680px 420px at 16% 26%, rgba(46,82,220,.30), transparent 62%),
+      radial-gradient(700px 460px at 86% 70%, rgba(214,86,28,.30), transparent 62%),
+      radial-gradient(900px 600px at 50% 120%, rgba(176,130,45,.14), transparent 60%);}
+  .cover-deco{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;opacity:.9;}
+  .cover .wrap{position:relative;z-index:2;}
+  .eyebrow{font-family:'Manrope',sans-serif;font-weight:700;font-size:12.5px;letter-spacing:.34em;text-transform:uppercase;color:#9fb4f5;margin:0 0 20px;display:inline-flex;align-items:center;gap:12px;}
+  .eyebrow::before{content:"";width:38px;height:2px;background:linear-gradient(90deg,#5a78e0,#e1804a);}
+  .cover h1{font-family:'Fraunces',Georgia,serif;font-weight:600;font-optical-sizing:auto;font-size:clamp(44px,8vw,86px);line-height:.96;letter-spacing:-.02em;margin:0 0 14px;color:#fbf6ec;}
+  .cover h1 .amp{font-style:italic;font-weight:500;background:linear-gradient(90deg,#7d96ef,#e8966a);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .06em;}
+  .cover .sub{font-family:'Spectral',serif;font-style:italic;font-weight:400;font-size:clamp(18px,2.5vw,24px);color:#d9cfbf;margin:8px 0 32px;max-width:660px;line-height:1.5;}
+  .cover .meta{display:flex;flex-wrap:wrap;gap:9px;}
+  .cover .meta span{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;color:#cabfae;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:6px 11px;}
+  .cover .meta b{color:#f1e9da;font-weight:700;}
+
+  .chapters{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:42px;}
+  .chapter-card{position:relative;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.13);border-radius:16px;padding:22px 22px 20px 26px;overflow:hidden;backdrop-filter:blur(4px);}
+  .chapter-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;}
+  .chapter-card.m::before{background:linear-gradient(#5a78e0,#6a44c4);}
+  .chapter-card.t::before{background:linear-gradient(#e1804a,#c5511d);}
+  .chapter-card .tag{font-family:'Manrope',sans-serif;font-weight:800;font-size:11px;letter-spacing:.22em;text-transform:uppercase;}
+  .chapter-card.m .tag{color:#9fb4f5;} .chapter-card.t .tag{color:#e0a079;}
+  .chapter-card h2{font-family:'Fraunces',serif;font-weight:600;font-size:25px;margin:9px 0 7px;line-height:1.06;color:#f7f1e6;}
+  .chapter-card p{margin:0;font-size:15px;color:#cfc4b3;line-height:1.5;}
+
+  .legend{margin:44px 0 0;display:flex;flex-wrap:wrap;gap:9px;}
+  .legend-item{font-family:'Manrope',sans-serif;font-size:12px;font-weight:600;color:#d4c9b8;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:6px 13px 6px 10px;display:inline-flex;align-items:center;gap:8px;}
+  .legend-item .dot{width:9px;height:9px;border-radius:3px;}
+  .ld-ret{background:#d9a23f;}.ld-int{background:#7d96ef;}.ld-met{background:#4fae84;}.ld-ex{background:#e1804a;}.ld-pie{background:#d6584b;}
+
+  /* ============ TOC ============ */
+  .toc{margin:56px auto 8px;}
+  .toc-title{font-family:'Manrope',sans-serif;font-weight:800;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);text-align:center;margin-bottom:26px;}
+  .toc-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px;}
+  .toc-col h3{font-family:'Fraunces',serif;font-weight:600;font-size:21px;margin:0 0 12px;padding-bottom:9px;border-bottom:2px solid;}
+  .toc-col.m h3{color:var(--cobalt-deep);border-color:var(--cobalt);}
+  .toc-col.t h3{color:var(--ember-deep);border-color:var(--ember);}
+  .toc-col ol{list-style:none;margin:0;padding:0;}
+  .toc-col a{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:var(--ink-soft);font-size:15.5px;padding:7px 0;border-bottom:1px dotted var(--line);transition:color .15s,padding .15s;}
+  .toc-col.m a:hover{color:var(--cobalt-deep);padding-left:6px;}
+  .toc-col.t a:hover{color:var(--ember-deep);padding-left:6px;}
+  .toc-col a .n{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12px;min-width:30px;color:var(--muted);}
+
+  /* ============ PART ============ */
+  main{display:block;}
+  .part.magneto{--accent:var(--cobalt);--accent-deep:var(--cobalt-deep);--accent-2:var(--violet);}
+  .part.thermo{--accent:var(--ember);--accent-deep:var(--ember-deep);--accent-2:var(--crimson);}
+  .part-intro{position:relative;overflow:hidden;margin-top:46px;padding:56px 0 48px;border-top:1px solid var(--line-strong);}
+  .part-intro .pi-num{position:absolute;top:8px;right:4%;font-family:'Fraunces',serif;font-weight:300;font-size:clamp(120px,22vw,230px);line-height:.7;color:var(--accent);opacity:.08;letter-spacing:-.04em;z-index:0;}
+  .part-intro .wrap{position:relative;z-index:1;}
+  .part-eyebrow{font-family:'Manrope',sans-serif;font-weight:800;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--accent-deep);margin:0 0 8px;}
+  .part-title{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(34px,6vw,58px);line-height:1.0;letter-spacing:-.02em;margin:0 0 18px;}
+  .part-lead{font-family:'Spectral',serif;font-size:19px;color:var(--ink-soft);max-width:680px;margin:0 0 4px;line-height:1.6;}
+  .part-lead::first-letter{font-family:'Fraunces',serif;font-weight:600;font-size:3.1em;line-height:.82;float:left;padding:6px 12px 0 0;color:var(--accent-deep);}
+  .part-bar{height:4px;width:110px;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:4px;margin-top:24px;}
+
+  /* ============ SECTION ============ */
+  section.sec{padding:34px 0 6px;scroll-margin-top:70px;}
+  .sec-head{display:flex;align-items:center;gap:15px;margin:10px 0 6px;}
+  .sec-num{flex:0 0 auto;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:13px;min-width:42px;height:36px;padding:0 11px;display:grid;place-items:center;border-radius:10px;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent-deep));box-shadow:var(--shadow-soft);}
+  .sec-title{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(23px,3.6vw,30px);line-height:1.08;margin:0;letter-spacing:-.012em;}
+  .sec-rule{height:2px;background:linear-gradient(90deg,var(--accent),var(--line) 60%,transparent);margin:14px 0 20px;border-radius:2px;}
+
+  p{margin:0 0 15px;}
+  strong{font-weight:600;color:var(--ink);}
+  em{color:var(--ink-soft);}
+  .lead{font-size:19px;color:var(--ink-soft);line-height:1.62;}
+  ul.clean{margin:6px 0 16px;padding-left:0;list-style:none;}
+  ul.clean li{position:relative;padding-left:23px;margin-bottom:9px;}
+  ul.clean li::before{content:"";position:absolute;left:2px;top:11px;width:7px;height:7px;border-radius:2px;background:var(--accent);transform:rotate(45deg);}
+  ol.num{margin:8px 0 16px;padding-left:24px;}
+  ol.num li{margin-bottom:9px;padding-left:5px;}
+  ol.num li::marker{color:var(--accent-deep);font-family:'Manrope',sans-serif;font-weight:700;}
+
+  /* idée-clé banner / pull quote */
+  .keyidea{position:relative;margin:22px 0;padding:20px 24px 20px 28px;border-radius:14px;background:linear-gradient(120deg,color-mix(in srgb,var(--accent) 9%,var(--paper-2)),var(--paper-2));border:1px solid var(--line-strong);box-shadow:var(--shadow-soft);}
+  .keyidea::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:5px;border-radius:3px;background:linear-gradient(var(--accent),var(--accent-2));}
+  .keyidea .ki-label{font-family:'Manrope',sans-serif;font-weight:800;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent-deep);display:block;margin-bottom:6px;}
+  .keyidea p{margin:0;font-family:'Spectral',serif;font-size:18.5px;line-height:1.55;}
+  .keyidea .katex{font-size:1em;}
+
+  /* definition / generic card */
+  .card{background:var(--paper-2);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:0 0 18px;box-shadow:var(--shadow-tiny);}
+  .card h4{font-family:'Manrope',sans-serif;font-weight:800;font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent-deep);margin:0 0 9px;display:flex;align-items:center;gap:8px;}
+  .card h4::before{content:"";width:15px;height:2px;background:var(--accent);}
+  .card p:last-child,.card ul:last-child{margin-bottom:0;}
+
+  /* comparison grid */
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:6px 0 18px;}
+  .compare .cc{border:1px solid var(--line-strong);border-radius:13px;padding:16px 18px;background:var(--paper-2);box-shadow:var(--shadow-tiny);}
+  .compare .cc h5{font-family:'Manrope',sans-serif;font-weight:800;font-size:13px;letter-spacing:.04em;margin:0 0 8px;display:flex;align-items:center;gap:8px;}
+  .compare .cc h5 .pin{width:10px;height:10px;border-radius:3px;}
+  .compare .cc.a h5{color:var(--cobalt-deep);} .compare .cc.a .pin{background:var(--cobalt);}
+  .compare .cc.b h5{color:var(--ember-deep);} .compare .cc.b .pin{background:var(--ember);}
+  .compare .cc p{margin:0 0 8px;font-size:15.5px;} .compare .cc p:last-child{margin:0;}
+  @media(max-width:700px){.compare{grid-template-columns:1fr;}}
+
+  /* formula */
+  .formula{position:relative;background:linear-gradient(180deg,var(--paper-3),var(--paper-2));border:1px solid var(--line-strong);border-left:4px solid var(--accent);border-radius:12px;padding:17px 20px 16px 22px;margin:10px 0 18px;box-shadow:var(--shadow-soft);}
+  .formula .tag{position:absolute;top:-10px;left:18px;background:var(--accent);color:#fff;font-family:'Manrope',sans-serif;font-weight:700;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;padding:3px 11px;border-radius:6px;}
+  .formula .katex-display{margin:8px 0;}
+  .formula .fcap{font-size:14px;color:var(--muted);font-style:italic;margin-top:7px;text-align:center;line-height:1.45;}
+  .twocol{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  @media(max-width:720px){.twocol{grid-template-columns:1fr;}}
+
+  /* hero formula */
+  .keyformula{position:relative;margin:14px 0 22px;padding:26px 22px 22px;border-radius:18px;text-align:center;background:radial-gradient(120% 140% at 50% 0%,color-mix(in srgb,var(--accent) 12%,var(--paper-3)),var(--paper-2));border:1px solid var(--line-strong);box-shadow:var(--shadow);}
+  .keyformula .kf-label{font-family:'Manrope',sans-serif;font-weight:800;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:6px;}
+  .keyformula .katex-display{margin:6px 0;font-size:1.12em;}
+  .keyformula .kf-cap{font-size:14.5px;color:var(--ink-soft);font-style:italic;margin-top:8px;}
+
+  /* callouts */
+  .callout{border-radius:13px;padding:16px 18px 14px;margin:10px 0 20px;border:1px solid;position:relative;}
+  .callout .c-head{font-family:'Manrope',sans-serif;font-weight:800;font-size:12px;letter-spacing:.13em;text-transform:uppercase;margin:0 0 10px;display:flex;align-items:center;gap:9px;}
+  .callout .c-head .badge{width:23px;height:23px;border-radius:7px;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:800;flex:0 0 auto;}
+  .callout .c-head .badge svg{width:14px;height:14px;}
+  .callout p:last-child,.callout ol:last-child,.callout ul:last-child{margin-bottom:0;}
+  .callout.retenir{background:rgba(176,130,45,.085);border-color:rgba(176,130,45,.4);}
+  .callout.retenir .c-head{color:var(--gold-deep);} .callout.retenir .badge{background:var(--gold);}
+  .callout.intuition{background:rgba(75,70,184,.07);border-color:rgba(75,70,184,.34);}
+  .callout.intuition .c-head{color:#3b37a0;} .callout.intuition .badge{background:var(--indigo);}
+  .callout.methode{background:rgba(47,125,91,.075);border-color:rgba(47,125,91,.36);}
+  .callout.methode .c-head{color:var(--jade-deep);} .callout.methode .badge{background:var(--jade);}
+  .callout.piege{background:rgba(177,54,43,.07);border-color:rgba(177,54,43,.36);}
+  .callout.piege .c-head{color:#8c271d;} .callout.piege .badge{background:var(--alert);}
+  .callout.demo{background:rgba(74,63,54,.05);border-color:var(--line-strong);font-size:16.5px;}
+  .callout.demo .c-head{color:var(--ink-soft);} .callout.demo .badge{background:var(--muted);}
+
+  /* worked example */
+  .example{counter-increment:exc;position:relative;border:1px solid var(--line-strong);border-radius:15px;margin:14px 0 22px;background:var(--paper-2);overflow:hidden;box-shadow:var(--shadow-soft);}
+  .example .ex-head{display:flex;align-items:center;gap:11px;padding:13px 18px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 14%,var(--paper-2)),var(--paper-2));border-bottom:1px solid var(--line-strong);}
+  .example .ex-tag{font-family:'Manrope',sans-serif;font-weight:800;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--accent-deep);padding:4px 10px;border-radius:7px;white-space:nowrap;}
+  .example .ex-tag::before{content:"Exemple " counter(exc);}
+  .example .ex-name{font-family:'Fraunces',serif;font-weight:600;font-size:18px;color:var(--ink);line-height:1.2;}
+  .example .ex-body{padding:16px 20px 6px;}
+  .example .ex-step{margin:0 0 14px;}
+  .example .ex-step .lbl{font-family:'Manrope',sans-serif;font-weight:800;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-deep);display:block;margin-bottom:3px;}
+  .example .ex-res{margin:2px 0 16px;padding:11px 16px;border-radius:10px;background:color-mix(in srgb,var(--jade) 10%,var(--paper-3));border:1px dashed rgba(47,125,91,.45);font-size:16px;}
+  .example .ex-res .lbl{font-family:'Manrope',sans-serif;font-weight:800;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--jade-deep);margin-right:8px;}
+
+  /* steps */
+  .steps{counter-reset:st;list-style:none;margin:6px 0 0;padding:0;}
+  .steps>li{position:relative;padding:2px 0 15px 42px;margin:0;}
+  .steps>li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:0;width:27px;height:27px;border-radius:8px;background:var(--jade);color:#fff;font-family:'Manrope',sans-serif;font-weight:800;font-size:13px;display:grid;place-items:center;}
+  .steps>li:not(:last-child)::after{content:"";position:absolute;left:13px;top:29px;bottom:2px;width:1.5px;background:rgba(47,125,91,.26);}
+  .steps b{color:var(--jade-deep);}
+
+  /* collapsible details */
+  details.fold{border:1px solid var(--line-strong);border-radius:12px;margin:10px 0 18px;background:var(--paper-2);overflow:hidden;}
+  details.fold>summary{cursor:pointer;list-style:none;padding:13px 18px;font-family:'Manrope',sans-serif;font-weight:700;font-size:13.5px;color:var(--accent-deep);display:flex;align-items:center;gap:10px;}
+  details.fold>summary::-webkit-details-marker{display:none;}
+  details.fold>summary::before{content:"+";font-size:18px;font-weight:700;width:20px;text-align:center;color:var(--accent);transition:transform .2s;}
+  details.fold[open]>summary::before{content:"–";}
+  details.fold>summary:hover{background:color-mix(in srgb,var(--accent) 7%,var(--paper-2));}
+  details.fold .fold-body{padding:4px 20px 14px;font-size:16.5px;border-top:1px solid var(--line);}
+
+  /* tables */
+  .tablewrap{overflow-x:auto;margin:8px 0 20px;border-radius:13px;border:1px solid var(--line-strong);box-shadow:var(--shadow-soft);}
+  table.tbl{border-collapse:collapse;width:100%;font-size:15px;background:var(--paper-2);min-width:540px;}
+  table.tbl.wide{min-width:680px;}
+  table.tbl caption{caption-side:top;text-align:left;font-family:'Manrope',sans-serif;font-weight:700;font-size:12px;letter-spacing:.11em;text-transform:uppercase;color:var(--accent-deep);padding:13px 16px 5px;}
+  table.tbl th,table.tbl td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;}
+  table.tbl thead th{background:linear-gradient(135deg,var(--accent),var(--accent-deep));color:#fff;font-family:'Manrope',sans-serif;font-weight:700;font-size:12.5px;letter-spacing:.03em;border:none;}
+  table.tbl tbody tr:nth-child(even){background:rgba(214,200,171,.16);}
+  table.tbl tbody tr:last-child td{border-bottom:none;}
+  .rowlabel{font-family:'Manrope',sans-serif;font-weight:700;color:var(--accent-deep);font-size:14px;}
+
+  /* figure */
+  figure.fig{counter-increment:figc;margin:12px 0 22px;background:var(--paper-2);border:1px solid var(--line-strong);border-radius:16px;padding:20px 18px 12px;box-shadow:var(--shadow-soft);}
+  figure.fig svg{display:block;width:100%;height:auto;}
+  figure.fig figcaption{font-size:14px;color:var(--muted);font-style:italic;text-align:center;margin-top:13px;padding:0 8px;line-height:1.5;}
+  .fig-title{font-family:'Manrope',sans-serif;font-weight:700;font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent-deep);text-align:center;margin-bottom:8px;}
+  .fig-title::before{content:"Figure " counter(figc) " · ";color:var(--muted);}
+
+  /* data chips */
+  .data-strip{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px;}
+  .data-chip{font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:500;background:var(--paper-3);border:1px solid var(--line-strong);border-radius:8px;padding:6px 11px;color:var(--ink-soft);}
+  .data-chip b{color:var(--accent-deep);font-weight:700;}
+
+  hr.soft{border:none;height:1px;background:var(--line);margin:28px 0;}
+  .subhead{font-family:'Fraunces',serif;font-weight:600;font-size:22px;color:var(--accent-deep);margin:24px 0 12px;display:flex;align-items:baseline;gap:10px;}
+  .subhead .sh-mark{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;color:var(--accent);}
+
+  /* footer */
+  footer{margin-top:64px;padding:40px 0 70px;border-top:1px solid var(--line-strong);text-align:center;color:var(--muted);font-family:'Manrope',sans-serif;font-size:13px;}
+  footer b{color:var(--ink-soft);}
+  footer .ff{font-family:'Fraunces',serif;font-style:italic;font-size:19px;color:var(--ink-soft);margin-bottom:10px;}
+
+  /* reveal */
+  .reveal{opacity:1;transform:none;}
+  html.js .reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease;}
+  html.js .reveal.in{opacity:1;transform:none;}
+  @media(prefers-reduced-motion:reduce){html.js .reveal{opacity:1!important;transform:none!important;}}
+
+  /* responsive nav */
+  @media(min-width:1240px){.sidenav{display:block;}}
+  @media(max-width:680px){.chapters,.toc-grid,.compare,.twocol{grid-template-columns:1fr;}body{font-size:17px;}.part-lead::first-letter{font-size:2.6em;}}
+
+  /* print */
+  @media print{
+    body{background:#fff;font-size:11pt;}
+    body::before,.progress,.topbar,.sidenav,.totop{display:none!important;}
+    .reveal{opacity:1!important;transform:none!important;}
+    .wrap{max-width:none;padding:0 13mm;}
+    .cover{background:#fff!important;color:var(--ink)!important;padding:6mm 0 4mm;}
+    .cover::after{display:none;} .cover-deco{opacity:.4;}
+    .cover h1,.cover h1 .amp{color:var(--ink)!important;-webkit-text-fill-color:var(--ink);}
+    .cover .sub{color:var(--ink-soft)!important;}
+    .cover .eyebrow{color:var(--cobalt-deep)!important;}
+    .cover .meta span,.legend-item{color:var(--ink-soft)!important;background:#f3eee2!important;border-color:var(--line)!important;}
+    .chapter-card{background:#faf6ee!important;border-color:var(--line-strong)!important;}
+    .chapter-card h2{color:var(--ink)!important;} .chapter-card p{color:var(--ink-soft)!important;}
+    .card,.formula,.keyformula,.keyidea,.callout,figure.fig,.tablewrap,.example,details.fold,.compare .cc{box-shadow:none!important;break-inside:avoid;}
+    details.fold{border-color:var(--line-strong);} details.fold[open] .fold-body,details.fold .fold-body{display:block;}
+    details.fold>summary::before{content:"";}
+    .part-intro{break-before:page;} .sec-head,.subhead{break-after:avoid;}
+    .sec-title,.part-title,h2,h3{break-after:avoid;}
+    a{color:var(--ink);}
+  }
+</style>
+</head>
+<body>
+<div class="progress"><div class="progress-bar" id="pb"></div></div>
+<div class="topbar" id="topbar">
+  <span class="tb-brand">Physique · Prépa TI</span>
+  <span class="tb-current" id="tbcur"></span>
+</div>
+
+<nav class="sidenav" id="sidenav" aria-label="Navigation des sections">
+  <div class="sn-group m">
+    <p class="sn-title">I · Magnétisme</p>
+    <a href="#m1"><span class="sn-dot"></span>Le champ B</a>
+    <a href="#m2"><span class="sn-dot"></span>Sources du champ</a>
+    <a href="#m3"><span class="sn-dot"></span>Lorentz &amp; Laplace</a>
+    <a href="#m4"><span class="sn-dot"></span>Induction</a>
+    <a href="#m5"><span class="sn-dot"></span>Rails de Laplace</a>
+    <a href="#m6"><span class="sn-dot"></span>Synthèse</a>
+  </div>
+  <div class="sn-group t">
+    <p class="sn-title">II · Thermo</p>
+    <a href="#t1"><span class="sn-dot"></span>Gaz parfait</a>
+    <a href="#t2"><span class="sn-dot"></span>1ᵉʳ principe</a>
+    <a href="#t3"><span class="sn-dot"></span>U, H, γ</a>
+    <a href="#t4"><span class="sn-dot"></span>Transformations</a>
+    <a href="#t5"><span class="sn-dot"></span>Cycles</a>
+    <a href="#t6"><span class="sn-dot"></span>Méthode DS</a>
+    <a href="#t7"><span class="sn-dot"></span>2ᵈ principe</a>
+  </div>
+</nav>
+
+<button class="totop" id="totop" aria-label="Haut de page">↑</button>
+
+<!-- ============ COVER ============ -->
+<header class="cover">
+  <svg class="cover-deco" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="cg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6f8cf0" stop-opacity="0.55"/><stop offset="1" stop-color="#8a6df0" stop-opacity="0.4"/></linearGradient>
+      <linearGradient id="cg2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ef9061" stop-opacity="0.55"/><stop offset="1" stop-color="#d6584b" stop-opacity="0.4"/></linearGradient>
+    </defs>
+    <g fill="none" stroke="url(#cg1)" stroke-width="1.4">
+      <circle cx="150" cy="270" r="42"/><circle cx="150" cy="270" r="82"/><circle cx="150" cy="270" r="124"/><circle cx="150" cy="270" r="168"/><circle cx="150" cy="270" r="214"/><circle cx="150" cy="270" r="262"/>
+    </g>
+    <line x1="150" y1="20" x2="150" y2="540" stroke="#7d96ef" stroke-opacity="0.5" stroke-width="2.2"/>
+    <g fill="none" stroke="url(#cg2)" stroke-width="1.5">
+      <path d="M770,500 C880,260 990,150 1190,118"/><path d="M820,520 C940,310 1050,210 1196,188"/><path d="M880,535 C1010,370 1090,290 1198,270"/><path d="M945,540 C1060,440 1130,370 1198,352"/><path d="M1015,545 C1100,490 1150,455 1199,440"/>
+    </g>
+    <g fill="#cdbfa6" opacity="0.5">
+      <circle cx="420" cy="120" r="2.4"/><circle cx="540" cy="200" r="1.8"/><circle cx="660" cy="90" r="2.2"/><circle cx="760" cy="180" r="1.6"/><circle cx="350" cy="430" r="2"/><circle cx="500" cy="500" r="1.7"/><circle cx="900" cy="60" r="1.9"/><circle cx="1050" cy="540" r="2.1"/>
+    </g>
+  </svg>
+  <div class="wrap">
+    <p class="eyebrow">Sciences physiques · Prépa TI 1ʳᵉ année</p>
+    <h1>Magnétisme<br><span class="amp">&amp;</span> Thermodynamique</h1>
+    <p class="sub">Fiche magistrale — tout le cours expliqué en profondeur, l'intuition derrière chaque loi, les formules clés et une trentaine d'exemples résolus pour vraiment maîtriser avant l'épreuve.</p>
+    <div class="meta">
+      <span><b>Niveau</b> · épreuve 2 h</span>
+      <span><b>R</b> = 8,31 J·mol⁻¹·K⁻¹</span>
+      <span><b>μ₀</b> = 4π·10⁻⁷ T·m·A⁻¹</span>
+      <span><b>g</b> = 9,81 m·s⁻²</span>
+    </div>
+    <div class="chapters">
+      <div class="chapter-card m"><span class="tag">Partie 01</span><h2>Magnétostatique &amp; induction</h2><p>Champ \(\vec B\), sources, forces de Lorentz &amp; Laplace, induction de Faraday-Lenz, rails de Laplace.</p></div>
+      <div class="chapter-card t"><span class="tag">Partie 02</span><h2>Thermodynamique</h2><p>Gaz parfait, premier principe, transformations, lois de Laplace, cycles, et ouverture sur l'entropie.</p></div>
+    </div>
+    <div class="legend">
+      <span class="legend-item"><span class="dot ld-ret"></span>À retenir</span>
+      <span class="legend-item"><span class="dot ld-int"></span>Intuition</span>
+      <span class="legend-item"><span class="dot ld-met"></span>Méthode</span>
+      <span class="legend-item"><span class="dot ld-ex"></span>Exemple résolu</span>
+      <span class="legend-item"><span class="dot ld-pie"></span>Piège</span>
+    </div>
+  </div>
+</header>
+
+<!-- ============ TOC ============ -->
+<nav class="toc reveal">
+  <div class="wrap">
+    <p class="toc-title">Sommaire détaillé</p>
+    <div class="toc-grid">
+      <div class="toc-col m">
+        <h3>I · Magnétostatique &amp; induction</h3>
+        <ol>
+          <li><a href="#m1"><span class="n">1.1</span>Le champ magnétique \(\vec B\)</a></li>
+          <li><a href="#m2"><span class="n">1.2</span>Les sources : créer un champ</a></li>
+          <li><a href="#m3"><span class="n">1.3</span>Les forces : subir un champ</a></li>
+          <li><a href="#m4"><span class="n">1.4</span>L'induction électromagnétique</a></li>
+          <li><a href="#m5"><span class="n">1.5</span>Méthode phare : rails de Laplace</a></li>
+          <li><a href="#m6"><span class="n">1.6</span>Synthèse &amp; antisèche</a></li>
+        </ol>
+      </div>
+      <div class="toc-col t">
+        <h3>II · Thermodynamique</h3>
+        <ol>
+          <li><a href="#t1"><span class="n">2.1</span>État d'un système &amp; gaz parfait</a></li>
+          <li><a href="#t2"><span class="n">2.2</span>Le premier principe</a></li>
+          <li><a href="#t3"><span class="n">2.3</span>Gaz parfait : U, H, capacités</a></li>
+          <li><a href="#t4"><span class="n">2.4</span>Les transformations en détail</a></li>
+          <li><a href="#t5"><span class="n">2.5</span>Clapeyron &amp; cycles</a></li>
+          <li><a href="#t6"><span class="n">2.6</span>Méthode : compression adiabatique</a></li>
+          <li><a href="#t7"><span class="n">2.7</span>Ouverture : 2ᵈ principe &amp; entropie</a></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main>
+<div class="part magneto">
+  <div class="part-intro reveal">
+    <div class="pi-num">01</div>
+    <div class="wrap">
+      <p class="part-eyebrow">Partie I</p>
+      <h2 class="part-title">Magnétostatique<br>&amp; induction</h2>
+      <p class="part-lead">Toute cette partie raconte une seule histoire en trois actes. <strong>Acte 1</strong> : un courant électrique <em>crée</em> un champ magnétique \(\vec B\) autour de lui. <strong>Acte 2</strong> : réciproquement, un champ magnétique <em>exerce une force</em> sur les charges et les courants qui le traversent. <strong>Acte 3</strong> : dès que le flux de \(\vec B\) à travers un circuit <em>varie</em>, il y apparaît une tension — c'est l'induction. Le problème des rails de Laplace, vedette du DS, fait jouer les trois actes ensemble.</p>
+      <div class="part-bar"></div>
+    </div>
+  </div>
+  <section class="sec" id="m1">
+    <div class="wrap reveal">
+      <div class="sec-head"><span class="sec-num">1.1</span><h3 class="sec-title">Le champ magnétique \(\vec{B}\)</h3></div>
+      <div class="sec-rule"></div>
+
+      <p class="lead">Avant de calculer quoi que ce soit, il faut sentir ce qu'est \(\vec B\) : une <strong>grandeur vectorielle</strong> définie en tout point de l'espace, qui dit « quelle force magnétique subirait une charge qui passerait ici ».</p>
+
+      <div class="card">
+        <h4>Définition</h4>
+        <p>Le <strong>champ magnétique</strong> \(\vec{B}\) est créé par les <strong>charges en mouvement</strong> (donc tout courant) et par les aimants. En chaque point il a une direction, un sens et une norme, mesurée en <strong>teslas</strong> (T). C'est un <em>pseudo-vecteur</em> (champ axial) : contrairement à une flèche ordinaire, son sens est fixé par une convention d'orientation (la règle de la main droite).</p>
+      </div>
+
+      <p>On « voit » un champ grâce à ses <strong>lignes de champ</strong>, courbes partout tangentes à \(\vec B\) et orientées dans son sens. Trois propriétés à connaître :</p>
+      <ul class="clean">
+        <li>elles sont <strong>toujours fermées</strong> (elles bouclent), car il n'existe pas de « charge magnétique » isolée d'où elles pourraient partir ;</li>
+        <li>elles ne se <strong>croisent jamais</strong> (le champ a une seule valeur par point) ;</li>
+        <li>là où elles se <strong>resserrent</strong>, le champ est intense.</li>
+      </ul>
+
+      <div class="formula">
+        <span class="tag">Flux conservatif</span>
+        $$\operatorname{div}\vec{B}=0\qquad\Longleftrightarrow\qquad \oiint_{S}\vec{B}\cdot\mathrm{d}\vec{S}=0$$
+        <p class="fcap">Le flux de \(\vec B\) sortant de <em>toute</em> surface fermée est nul : autant de lignes entrent qu'il en sort.</p>
+      </div>
+
+      <div class="callout intuition">
+        <p class="c-head"><span class="badge">i</span>L'intuition</p>
+        <p>Comparez à l'eau : \(\operatorname{div}\vec B=0\) signifie qu'il n'y a ni « source » ni « puits » de lignes de champ, exactement comme un fluide incompressible sans robinet ni trou. Une ligne de \(\vec B\) ne peut donc que former une boucle. C'est tout l'opposé du champ électrique, dont les lignes <em>partent</em> des charges + et <em>arrivent</em> sur les charges −.</p>
+      </div>
+
+      <div class="compare">
+        <div class="cc a">
+          <h5><span class="pin"></span>Champ électrique \(\vec E\)</h5>
+          <p>Créé par des <strong>charges</strong> (au repos).</p>
+          <p>Lignes <strong>ouvertes</strong> (de + vers −).</p>
+          <p>Force \(\vec F=q\vec E\), <strong>colinéaire</strong> à \(\vec E\) : <em>elle travaille</em>.</p>
+        </div>
+        <div class="cc b">
+          <h5><span class="pin"></span>Champ magnétique \(\vec B\)</h5>
+          <p>Créé par des <strong>courants</strong> (charges en mouvement).</p>
+          <p>Lignes <strong>fermées</strong>.</p>
+          <p>Force \(\vec F=q\vec v\times\vec B\), <strong>perpendiculaire</strong> à \(\vec v\) : <em>elle ne travaille pas</em>.</p>
+        </div>
+      </div>
+
+      <div class="callout retenir">
+        <p class="c-head"><span class="badge">★</span>Ordres de grandeur &amp; unité</p>
+        <ul class="clean">
+          <li>Champ terrestre \(\approx 50\ \mu\text{T}\) — aimant de frigo \(\approx 5\ \text{mT}\) — aimant au néodyme \(0{,}1\) à \(1\ \text{T}\) — IRM \(1\) à \(3\ \text{T}\).</li>
+          <li>\(1\ \text{T}=1\ \text{kg}\cdot\text{s}^{-2}\cdot\text{A}^{-1}\). Un tesla, c'est énorme : la plupart des situations courantes sont en mT ou µT.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section class="sec" id="m2">
+    <div class="wrap reveal">
+      <div class="sec-head"><span class="sec-num">1.2</span><h3 class="sec-title">Les sources : créer un champ</h3></div>
+      <div class="sec-rule"></div>
+
+      <p class="lead">Comment calculer \(\vec B\) à partir des courants qui le produisent ? Deux outils, à choisir selon la symétrie du problème.</p>
+
+      <div class="twocol">
+        <div class="formula">
+          <span class="tag">Biot–Savart · cas général</span>
+          $$\mathrm{d}\vec{B}=\frac{\mu_0}{4\pi}\,\frac{I\,\mathrm{d}\vec{\ell}\times\vec{u}}{r^{2}}$$
+          <p class="fcap">On <strong>somme</strong> (intègre) les contributions de chaque élément de courant.</p>
+        </div>
+        <div class="formula">
+          <span class="tag">Ampère · cas symétrique</span>
+          $$\oint_{\mathcal{C}}\vec{B}\cdot\mathrm{d}\vec{\ell}=\mu_0\, I_{\text{enlacé}}$$
+          <p class="fcap">Ultra-rapide <em>si</em> une symétrie permet de sortir \(B\) de l'intégrale.</p>
+        </div>
+      </div>
+
+      <div class="callout intuition">
+        <p class="c-head"><span class="badge">i</span>Lequel choisir ?</p>
+        <p>Biot–Savart est <strong>universel</strong> mais demande une intégrale, parfois lourde. Le théorème d'Ampère ne donne le champ <em>directement</em> que pour les géométries très symétriques (fil infini, solénoïde, câble coaxial, nappe de courant) : on choisit alors un contour sur lequel \(B\) est constant et qu'on connaît bien. Hors symétrie forte \(\to\) Biot–Savart.</p>
+      </div>
+
+      <div class="example">
+        <div class="ex-head"><span class="ex-tag"></span><span class="ex-name">Champ au centre d'une spire (Biot–Savart)</span></div>
+        <div class="ex-body">
+          <p class="ex-step"><span class="lbl">Énoncé</span>Une spire circulaire de rayon \(R\), parcourue par un courant \(I\). Quel est le champ en son centre \(O\) ?</p>
+          <p class="ex-step"><span class="lbl">Résolution</span>Au centre, chaque élément \(\mathrm d\vec\ell\) est à la même distance \(r=R\), et \(\mathrm d\vec\ell\) (tangent) est perpendiculaire à \(\vec u\) (radial), donc \(|\mathrm d\vec\ell\times\vec u|=\mathrm d\ell\). De plus, tous les \(\mathrm d\vec B\) pointent dans la même direction (l'axe). On somme simplement les normes :
+          $$B=\frac{\mu_0 I}{4\pi R^{2}}\oint \mathrm{d}\ell=\frac{\mu_0 I}{4\pi R^{2}}\times 2\pi R$$</p>
+          <p class="ex-res"><span class="lbl">Résultat</span>\(B=\dfrac{\mu_0 I}{2R}\). Avec \(R=5\) cm et \(I=2\) A : \(B\approx 2{,}5\times10^{-5}\ \text{T}=25\ \mu\text{T}\) (comparable au champ terrestre !).</p>
+        </div>
+      </div>
+
+      <figure class="fig">
+        <p class="fig-title">Champ d'un fil rectiligne infini</p>
+        <svg viewBox="0 0 380 290" role="img" aria-label="Lignes de champ circulaires autour d'un fil">
+          <defs><marker id="fil_v" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#6a44c4"/></marker>
+          <marker id="fil_b" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#2545c4"/></marker></defs>
+          <g fill="none" stroke="#6a44c4" stroke-width="1.7"><circle cx="180" cy="150" r="46"/><circle cx="180" cy="150" r="82"/><circle cx="180" cy="150" r="118"/></g>
+          <path d="M186,104 L178,104" stroke="#6a44c4" stroke-width="1.7" marker-end="url(#fil_v)"/>
+          <path d="M186,68 L178,68" stroke="#6a44c4" stroke-width="1.7" marker-end="url(#fil_v)"/>
+          <path d="M186,32 L178,32" stroke="#6a44c4" stroke-width="1.7" marker-end="url(#fil_v)"/>
+          <circle cx="180" cy="150" r="13" fill="#fdfbf6" stroke="#2545c4" stroke-width="2.4"/><circle cx="180" cy="150" r="3.4" fill="#2545c4"/>
+          <text x="180" y="187" text-anchor="middle" font-family="Manrope" font-size="12.5" font-weight="700" fill="#152a7e">I (sortant)</text>
+          <line x1="180" y1="150" x2="262" y2="150" stroke="#8a7d6d" stroke-width="1.3" stroke-dasharray="4 3"/>
+          <text x="223" y="166" text-anchor="middle" font-family="Manrope" font-size="12" fill="#8a7d6d">r</text>
+          <circle cx="262" cy="150" r="3.6" fill="#201b17"/><text x="270" y="153" font-family="Manrope" font-size="12.5" font-weight="700" fill="#201b17">M</text>
+          <line x1="262" y1="150" x2="262" y2="102" stroke="#2545c4" stroke-width="2.6" marker-end="url(#fil_b)"/>
+          <text x="276" y="100" font-family="Manrope" font-size="13" font-weight="700" fill="#152a7e">B</text>
+        </svg>
+        <figcaption>Lignes circulaires centrées sur le fil, orientées par la <strong>règle de la main droite</strong> : pouce le long de \(I\), doigts dans le sens de \(\vec B\).</figcaption>
+      </figure>
+
+      <div class="tablewrap">
+        <table class="tbl">
+          <caption>Champs des géométries classiques</caption>
+          <thead><tr><th>Géométrie</th><th>Champ</th><th>À retenir</th></tr></thead>
+          <tbody>
+            <tr><td class="rowlabel">Fil infini</td><td>\(B=\dfrac{\mu_0 I}{2\pi r}\)</td><td>décroît en \(1/r\), lignes circulaires</td></tr>
+            <tr><td class="rowlabel">Solénoïde infini</td><td>\(B=\mu_0\, n\, I\)</td><td>uniforme dedans, \(\approx 0\) dehors</td></tr>
+            <tr><td class="rowlabel">Spire (centre)</td><td>\(B=\dfrac{\mu_0 I}{2R}\)</td><td>\(R\) = rayon de la spire</td></tr>
+            <tr><td class="rowlabel">Spire (sur l'axe)</td><td>\(B=\dfrac{\mu_0 I R^{2}}{2(R^{2}+z^{2})^{3/2}}\)</td><td>redonne \(\frac{\mu_0 I}{2R}\) en \(z=0\)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <figure class="fig">
+        <p class="fig-title">Champ d'un solénoïde</p>
+        <svg viewBox="0 0 420 210" role="img" aria-label="Solénoïde avec champ uniforme à l'intérieur">
+          <defs><marker id="sol_b" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#6a44c4"/></marker></defs>
+          <g stroke="#6a44c4" stroke-width="2.2"><line x1="92" y1="78" x2="318" y2="78" marker-end="url(#sol_b)"/><line x1="92" y1="105" x2="318" y2="105" marker-end="url(#sol_b)"/><line x1="92" y1="132" x2="318" y2="132" marker-end="url(#sol_b)"/></g>
+          <g fill="none" stroke="#2545c4" stroke-width="2.4"><ellipse cx="100" cy="105" rx="13" ry="52"/><ellipse cx="138" cy="105" rx="13" ry="52"/><ellipse cx="176" cy="105" rx="13" ry="52"/><ellipse cx="214" cy="105" rx="13" ry="52"/><ellipse cx="252" cy="105" rx="13" ry="52"/><ellipse cx="290" cy="105" rx="13" ry="52"/></g>
+          <text x="58" y="111" text-anchor="middle" font-family="Fraunces" font-size="22" font-weight="600" fill="#201b17">S</text>
+          <text x="352" y="111" text-anchor="middle" font-family="Fraunces" font-size="22" font-weight="600" fill="#201b17">N</text>
+          <text x="205" y="187" text-anchor="middle" font-family="Manrope" font-size="12.5" font-weight="700" fill="#152a7e">B = μ₀ n I (uniforme dedans)</text>
+          <text x="100" y="36" text-anchor="middle" font-family="Manrope" font-size="12" fill="#8a7d6d">I →</text>
+        </svg>
+        <figcaption>À l'intérieur, champ <strong>uniforme</strong> selon l'axe ; \(n=N/L\) est le nombre de spires <em>par mètre</em>.</figcaption>
+      </figure>
+
+      <div class="example">
+        <div class="ex-head"><span class="ex-tag"></span><span class="ex-name">Champ d'un solénoïde (théorème d'Ampère)</span></div>
+        <div class="ex-body">
+          <p class="ex-step"><span class="lbl">Énoncé</span>Un solénoïde long de \(N=500\) spires sur \(L=25\) cm, parcouru par \(I=3\) A. Champ à l'intérieur ?</p>
+          <p class="ex-step"><span class="lbl">Résolution</span>On prend un contour rectangulaire : un côté de longueur \(L_0\) <em>dans</em> le solénoïde (où \(\vec B\) est uniforme et parallèle), le côté opposé <em>dehors</em> (où \(B\approx 0\)), les deux autres perpendiculaires à \(\vec B\) (contribution nulle). Ce contour enlace \(n L_0\) spires :
+          $$B\,L_0=\mu_0\,(n L_0)\,I\;\Rightarrow\; B=\mu_0\,n\,I$$
+          avec \(n=N/L=500/0{,}25=2000\) spires·m⁻¹.</p>
+          <p class="ex-res"><span class="lbl">Résultat</span>\(B=4\pi\times10^{-7}\times 2000\times 3\approx 7{,}5\times10^{-3}\ \text{T}=7{,}5\ \text{mT}\).</p>
+        </div>
+      </div>
+
+      <div class="callout piege">
+        <p class="c-head"><span class="badge">!</span>Pièges fréquents</p>
+        <ul class="clean">
+          <li>Dans \(B=\mu_0 n I\), \(\boldsymbol{n=N/L}\) (spires <em>par mètre</em>), <strong>jamais</strong> le nombre total \(N\).</li>
+          <li>Le théorème d'Ampère est <strong>toujours vrai</strong>, mais il ne <em>donne</em> \(B\) que si la symétrie permet de le sortir de l'intégrale.</li>
+          <li>Bien orienter le contour et la normale de façon cohérente (règle de la main droite) pour le signe de \(I_{\text{enlacé}}\).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section class="sec" id="m3">
+    <div class="wrap reveal">
+      <div class="sec-head"><span class="sec-num">1.3</span><h3 class="sec-title">Les forces : subir un champ</h3></div>
+      <div class="sec-rule"></div>
+
+      <p class="lead">Un champ magnétique se manifeste par la <strong>force</strong> qu'il exerce. Sur une charge isolée : la force de Lorentz. Sur un fil parcouru par un courant (un milliard de charges) : la force de Laplace, qui n'est que la somme des précédentes.</p>
+
+      <div class="twocol">
+        <div class="formula">
+          <span class="tag">Lorentz · sur une charge</span>
+          $$\vec{F}=q\,(\vec{E}+\vec{v}\times\vec{B})$$
+          <p class="fcap">Partie magnétique \(q\,\vec v\times\vec B\) : \(\perp\) à \(\vec v\) et à \(\vec B\).</p>
+        </div>
+        <div class="formula">
+          <span class="tag">Laplace · sur un courant</span>
+          $$\vec{F}=\int i\,\mathrm{d}\vec{\ell}\times\vec{B}\;\xrightarrow[\vec B\ \text{unif.}]{}\;i\,\vec{\ell}\times\vec{B}$$
+          <p class="fcap">Norme : \(F=i\,\ell\,B\,\sin\theta\).</p>
+        </div>
+      </div>
+
+      <div class="callout intuition">
+        <p class="c-head"><span class="badge">i</span>Pourquoi la force magnétique ne « travaille » jamais</p>
+        <p>Comme \(\vec F=q\vec v\times\vec B\) est toujours <strong>perpendiculaire</strong> à la vitesse, sa puissance \(\vec F\cdot\vec v=0\). Elle ne peut donc ni accélérer ni ralentir la particule : elle ne fait que <strong>courber</strong> sa trajectoire. L'énergie cinétique, et donc la vitesse \(|\vec v|\), reste constante. C'est pour ça qu'une charge dans un champ uniforme tourne en <strong>cercle</strong> à vitesse constante.</p>
+      </div>
+
+      <div class="formula">
+        <span class="tag">Mouvement circulaire (cyclotron)</span>
+        $$R=\frac{m\,v}{|q|\,B}\qquad,\qquad T=\frac{2\pi m}{|q|\,B}\qquad,\qquad \omega=\frac{|q|\,B}{m}$$
+        <p class="fcap">La force magnétique joue le rôle de force centripète : \(|q|vB=\dfrac{mv^2}{R}\).</p>
+      </div>
+
+      <div class="example">
+        <div class="ex-head"><span class="ex-tag"></span><span class="ex-name">Déviation d'un électron</span></div>
+        <div class="ex-body">
+          <p class="ex-step"><span class="lbl">Énoncé</span>Un électron (\(m=9{,}1\times10^{-31}\) kg, \(|q|=1{,}6\times10^{-19}\) C) entre à \(v=10^{7}\) m·s⁻¹ perpendiculairement à un champ \(B=0{,}01\) T. Rayon et période de sa trajectoire ?</p>
+          <p class="ex-step"><span class="lbl">Résolution</span>La force magnétique est centripète : \(|q|vB=\dfrac{mv^{2}}{R}\Rightarrow R=\dfrac{mv}{|q|B}\), et \(T=\dfrac{2\pi m}{|q|B}\).</p>
+          <p class="ex-res"><span class="lbl">Résultat</span>\(R=\dfrac{9{,}1\times10^{-31}\times10^{7}}{1{,}6\times10^{-19}\times0{,}01}\approx 5{,}7\ \text{mm}\) ; \(T\approx 3{,}6\ \text{ns}\) (indépendante de \(v\) !).</p>
+        </div>
+      </div>
+
+      <figure class="fig">
+        <p class="fig-title">Orientation de la force de Laplace</p>
+        <svg viewBox="0 0 380 230" role="img" aria-label="Conducteur horizontal, champ sortant, force vers le bas">
+          <defs><marker id="lap_i" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#2545c4"/></marker>
+          <marker id="lap_f" markerWidth="10" markerHeight="10" refX="7.5" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c5511d"/></marker></defs>
+          <g fill="#6a44c4">
+            <g><circle cx="120" cy="60" r="9" fill="#fdfbf6" stroke="#6a44c4" stroke-width="2"/><circle cx="120" cy="60" r="2.6"/></g>
+            <g><circle cx="190" cy="60" r="9" fill="#fdfbf6" stroke="#6a44c4" stroke-width="2"/><circle cx="190" cy="60" r="2.6"/></g>
+            <g><circle cx="260" cy="60" r="9" fill="#fdfbf6" stroke="#6a44c4" stroke-width="2"/><circle cx="260" cy="60" r="2.6"/></g>
+          </g>
+          <text x="298" y="64" font-family="Manrope" font-size="12.5" font-weight="700" fill="#5a37ad">B (sortant)</text>
+          <line x1="70" y1="120" x2="300" y2="120" stroke="#2545c4" stroke-width="5" marker-end="url(#lap_i)"/>
+          <text x="86" y="110" font-family="Manrope" font-size="13" font-weight="700" fill="#152a7e">i</text>
+          <line x1="185" y1="128" x2="185" y2="208" stroke="#c5511d" stroke-width="5" marker-end="url(#lap_f)"/>
+          <text x="198" y="190" font-family="Manrope" font-size="14" font-weight="800" fill="#8f330e">F</text>
+        </svg>
+        <figcaption><strong>Règle de la main droite</strong> : \(i\) vers la droite, \(\vec B\) sortant \(\Rightarrow \vec F=i\,\vec\ell\times\vec B\) vers le bas.</figcaption>
+      </figure>
+
+      <div class="example">
+        <div class="ex-head"><span class="ex-tag"></span><span class="ex-name">Force sur un fil parcouru par un courant</span></div>
+        <div class="ex-body">
+          <p class="ex-step"><span class="lbl">Énoncé</span>Un fil horizontal de longueur \(\ell=20\) cm, parcouru par \(I=5\) A, est plongé dans \(B=0{,}4\) T perpendiculaire au fil. Quelle force subit-il ?</p>
+          <p class="ex-step"><span class="lbl">Résolution</span>\(\theta=90^\circ\), donc \(F=B\,I\,\ell\,\sin 90^\circ=B\,I\,\ell\).</p>
+          <p class="ex-res"><span class="lbl">Résultat</span>\(F=0{,}4\times5\times0{,}20=\mathbf{0{,}4\ N}\), dirigée selon \(\vec\ell\times\vec B\).</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h4>Action sur une spire : le principe du moteur</h4>
+        <p>Une spire de moment magnétique \(\vec m=N\,I\,\vec S\) (avec \(\vec S\) normal à la spire, \(N\) le nombre de tours) plongée dans \(\vec B\) subit un <strong>couple</strong> qui tend à l'aligner sur le champ :</p>
+        $$\vec{\Gamma}=\vec{m}\times\vec{B},\qquad \Gamma=N\,I\,S\,B\,\sin\alpha,\qquad E_p=-\vec m\cdot\vec B.$$
+        <p style="margin-bottom:0">C'est exactement ce qui fait tourner un moteur électrique : on inverse périodiquement \(I\) pour entretenir la rotation.</p>
+      </div>
+
+      <div class="example">
+        <div class="ex-head"><span class="ex-tag"></span><span class="ex-name">Couple maximal sur une bobine</span></div>
+        <div class="ex-body">
+          <p class="ex-step"><span class="lbl">Énoncé</span>Une bobine plate de \(N=100\) spires, de surface \(S=4\ \text{cm}^2\), parcourue par \(I=2\) A, dans \(B=0{,}5\) T. Couple maximal ?</p>
+          <p class="ex-step"><span class="lbl">Résolution</span>\(\Gamma_{\max}\) est atteint quand \(\vec m\perp\vec B\) (\(\sin\alpha=1\)) : \(\Gamma_{\max}=N\,I\,S\,B\). Ici \(S=4\times10^{-4}\) m².</p>
+          <p class="ex-res"><span class="lbl">Résultat</span>\(\Gamma_{\max}=100\times2\times4\times10^{-4}\times0{,}5=\mathbf{0{,}04\ N\cdot m}\).</p>
+        </div>
+      </div>
+
+      <details class="fold">
+        <summary>Pour aller plus loin · l'effet Hall</summary>
+        <div class="fold-body">
+          <p>Dans un conducteur parcouru par un courant et placé dans \(\vec B\), la force de Lorentz dévie les porteurs de charge vers un côté. Il s'accumule des charges qui créent un champ électrique transverse, jusqu'à équilibre : c'est la <strong>tension de Hall</strong> \(U_H\), proportionnelle à \(B\). On s'en sert pour <em>mesurer</em> un champ magnétique (sonde à effet Hall) et pour déterminer le signe des porteurs de charge.</p>
+        </div>
+      </details>
+
+      <div class="callout piege">
+        <p class="c-head"><span class="badge">!</span>Pièges fréquents</p>
+        <ul class="clean">
+          <li>Le \(\sin\theta\) de \(F=i\ell B\sin\theta\) s'oublie vite : il vaut 1 seulement si le courant est \(\perp\) à \(\vec B\).</li>
+          <li>Ne pas dire que la force magnétique « accélère » une charge : elle ne change que la <strong>direction</strong> de \(\vec v\).</li>
+          <li>Bien distinguer \(\vec m=NI\vec S\) (moment, vectoriel, normal à la spire) du couple \(\vec\Gamma=\vec m\times\vec B\).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section class="sec" id="m4">
+    <div class="wrap reveal">
+      <div class="sec-head"><span class="sec-num">1.4</span><h3 class="sec-title">L'induction électromagnétique</h3></div>
+      <div class="sec-rule"></div>
+
+      <p class="lead">Le grand renversement : non seulement un courant crée un champ, mais un champ qui <em>change</em> crée un courant. C'est le phénomène qui fait fonctionner alternateurs, transformateurs et plaques à induction.</p>
+
+      <div class="twocol">
+        <div class="formula">
+          <span class="tag">Flux magnétique</span>
+          $$\Phi=\iint_{S}\vec{B}\cdot\mathrm{d}\vec{S}=B\,S\,\cos\theta$$
+          <p class="fcap">Unité : le weber (Wb). \(\theta\) = angle entre \(\vec B\) et la normale.</p>
+        </div>
+        <div class="formula">
+          <span class="tag">Loi de Faraday</span>
+          $$e=-\frac{\mathrm{d}\Phi}{\mathrm{d}t}\quad(\text{bobine : }\times N)$$
+          <p class="fcap">Le « − » porte la loi de Lenz.</p>
+        </div>
+      </div>
+
+      <div class="keyidea">
+        <span class="ki-label">Idée-clé</span>
+        <p>Ce n'est pas le flux \(\Phi\) qui crée la FEM, mais sa <strong>variation</strong> \(\dfrac{\mathrm d\Phi}{\mathrm dt}\). Un flux énorme mais constant ne produit <em>rien</em> ; un flux faible mais qui varie vite produit une grande tension.</p>
+      </div>
+
+      <div class="callout intuition">
+        <p class="c-head"><span class="badge">i</span>La loi de Lenz, ou « la nature est contrariante »</p>
+        <p>Le courant induit s'arrange toujours pour <strong>s'opposer à la cause</strong> qui lui donne naissance. Si on approche un aimant d'une bobine (flux croissant), le courant induit crée un champ qui <em>repousse</em> l'aimant. Si on l'éloigne, il l'<em>attire</em>. Sans cela, le moindre mouvement s'auto-amplifierait : ce serait du mouvement perpétuel. Lenz n'est donc rien d'autre que la <strong>conservation de l'énergie</strong>.</p>
+      </div>
+
+      <figure class="fig">
+        <p class="fig-title">Loi de Lenz en images</p>
+        <svg viewBox="0 0 380 220" role="img" aria-label="Spire avec flux croissant et courant induit qui s'oppose">
+          <defs><marker id="lz_b" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#2545c4"/></marker>
+          <marker id="lz_i" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#c5511d"/></marker></defs>
+          <ellipse cx="190" cy="140" rx="120" ry="44" fill="none" stroke="#201b17" stroke-width="3"/>
+          <g stroke="#2545c4" stroke-width="2.6"><line x1="150" y1="186" x2="150" y2="70" marker-end="url(#lz_b)"/><line x1="190" y1="192" x2="190" y2="64" marker-end="url(#lz_b)"/><line x1="230" y1="186" x2="230" y2="70" marker-end="url(#lz_b)"/></g>
+          <text x="252" y="58" font-family="Manrope" font-size="12.5" font-weight="700" fill="#152a7e">B augmente ↑</text>
+          <path d="M300,150 L308,140" stroke="#c5511d" stroke-width="3" marker-end="url(#lz_i)"/>
+          <path d="M80,150 L72,140" stroke="#c5511d" stroke-width="3" marker-end="url(#lz_i)"/>
+          <text x="190" y="208" text-anchor="middle" font-family="Manrope" font-size="12.5" font-weight="700" fill="#8f330e">i_ind s'oppose à la hausse de Φ</text>
+        </svg>
+        <figcaption>Flux montant \(\Rightarrow\) courant induit créant un champ <em>descendant</em> dedans : il lutte contre l'augmentation de \(\Phi\).</figcaption>
+      </figure>
+
+      <div class="compare">
+        <div class="cc a">
+          <h5><span class="pin"></span>Cas de Neumann</h5>
+          <p>Le circuit est <strong>fixe</strong>.</p>
+          <p>C'est \(\vec B\) qui <strong>varie dans le temps</strong>.</p>
+          <p>Ex. : transformateur, plaque à induction.</p>
+        </div>
+        <div class="cc b">
+          <h5><span class="pin"></span>Cas de Lorentz</h5>
+          <p>Le champ \(\vec B\) est <strong>constant</strong>.</p>
+          <p>Le circuit (ou une partie) <strong>se déplace</strong>.</p>
+          <p>Ex. : alternateur, rails de Laplace.</p>
+        </div>
+      </div>
+
+      <div class="example">
+        <div class="ex-head"><span class="ex-tag"></span><span class="ex-name">Bobine dans un champ variable (cas de Neumann)</span></div>
+        <div class="ex-body">
+          <p class="ex-step"><span class="lbl">Énoncé</span>Une bobine plate de \(N=200\) spires, de surface \(S=50\ \text{cm}^2\), est plongée dans un champ uniforme et perpendiculaire \(B(t)=B_0\cos(\omega t)\), avec \(B_0=0{,}1\) T et \(f=50\) Hz. Quelle FEM apparaît ?</p>
+          <p class="ex-step"><span class="lbl">Résolution</span>Le flux total vaut \(\Phi=N\,B_0\,S\cos(\omega t)\). D'où \(e=-\dfrac{\mathrm d\Phi}{\mathrm dt}=N\,B_0\,S\,\omega\,\sin(\omega t)\), avec \(\omega=2\pi f\approx 314\) rad·s⁻¹ et \(S=5\times10^{-3}\) m².</p>
+          <p class="ex-res"><span class="lbl">Résultat</span>\(e(t)\approx 31\,\sin(314\,t)\ \text{V}\) : une FEM <strong>sinusoïdale</strong> d'amplitude \(\approx 31\) V.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h4>Le principe de l'alternateur (cas de Lorentz)</h4>
+        <p>Faites tourner une bobine de \(N\) spires (surface \(S\)) à vitesse angulaire \(\omega\) dans un champ uniforme : l'angle varie, \(\Phi=N B S\cos(\omega t)\), et \(e=N B S\,\omega\sin(\omega t)\). On obtient une <strong>tension alternative</strong> : c'est ainsi qu'est produite la quasi-totalité de l'électricité du réseau.</p>
+      </div>
+
+      <div class="formula">
+        <span class="tag">FEM de mouvement (barre)</span>
+        $$e=\oint(\vec v\times\vec B)\cdot\mathrm d\vec\ell\;\xrightarrow[\text{barre }\perp]{}\;\boxed{\,e=B\,a\,v\,}$$
+        <p class="fcap">Barre de longueur \(a\), vitesse \(v\), les trois directions orthogonales.</p>
+      </div>
+
+      <details class="fold">
+        <summary>Démonstration · d'où vient e = B a v</summary>
+        <div class="fold-body">
+          <p>La barre balaie une surface \(S=a\,x\), donc le flux capté vaut \(\Phi=B\,a\,x\). En dérivant : \(\dfrac{\mathrm d\Phi}{\mathrm dt}=B\,a\,\dot x=B\,a\,v\), d'où \(|e|=B\,a\,v\). Le sens (Lenz) est tel que le courant induit <strong>freine</strong> le déplacement de la barre.</p>
+        </div>
+      </details>
+
+      <div class="formula">
+        <span class="tag">Auto-induction</span>
+        $$\Phi_{\text{propre}}=L\,i\qquad e_L=-L\frac{\mathrm di}{\mathrm dt}\qquad E=\tfrac{1}{2}L\,i^{2}$$
+        <p class="fcap">Une bobine s'oppose aux <em>variations</em> de son propre courant ; elle stocke de l'énergie magnétique.</p>
+      </div>
+
+      <div class="example">
+        <div class="ex-head"><span class="ex-tag"></span><span class="ex-name">Énergie stockée dans une bobine</span></div>
+        <div class="ex-body">
+          <p class="ex-step"><span class="lbl">Énoncé</span>Une bobine d'inductance \(L=0{,}10\) H est parcourue par \(i=2{,}0\) A. Énergie stockée ? Et la FEM si le courant est coupé en \(10\) ms ?</p>
+          <p class="ex-step"><span class="lbl">Résolution</span>\(E=\tfrac12 L i^{2}\) ; pour la FEM, \(|e_L|=L\,\left|\dfrac{\Delta i}{\Delta t}\right|\).</p>
+          <p class="ex-res"><span class="lbl">Résultat</span>\(E=\tfrac12\times0{,}10\times2{,}0^{2}=\mathbf{0{,}20\ J}\) ; \(|e_L|=0{,}10\times\dfrac{2{,}0}{0{,}010}=\mathbf{20\ V}\) (d'où les étincelles à l'ouverture d'un circuit inductif !).</p>
+        </div>
+      </div>
+
+      <details class="fold">
+        <summary>Pour aller plus loin · le freinage par courants de Foucault</summary>
+        <div class="fold-body">
+          <p>Dans un conducteur <em>massif</em> qui se déplace dans un champ non uniforme, le flux varie et induit des boucles de courant (« courants de Foucault »). Par Lenz, ils s'opposent au mouvement : d'où un <strong>freinage sans contact</strong>, utilisé dans les trains et certains poids lourds. Inconvénient : ces courants dissipent de l'énergie par effet Joule (échauffement des noyaux de transformateurs, qu'on feuillette pour les limiter).</p>
+        </div>
+      </details>
+
+      <div class="callout piege">
+        <p class="c-head"><span class="badge">!</span>Pièges fréquents</p>
+        <ul class="clean">
+          <li>Confondre \(\Phi\) et \(\dfrac{\mathrm d\Phi}{\mathrm dt}\) : seule la variation compte.</li>
+          <li>Oublier le facteur \(N\) (nombre de spires) pour une bobine.</li>
+          <li>Confondre la FEM \(e\) (en V) et le courant induit \(i_{\text{ind}}=e/R\) (en A).</li>
+          <li>Se tromper de signe : vérifier physiquement que l'effet induit <strong>freine</strong> la cause.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section class="sec" id="m5">
+    <div class="wrap reveal">
+      <div class="sec-head"><span class="sec-num">1.5</span><h3 class="sec-title">Méthode phare : les rails de Laplace</h3></div>
+      <div class="sec-rule"></div>
+
+      <p class="lead">L'exercice vedette du DS, et la synthèse parfaite du chapitre : Laplace met la barre en mouvement, l'induction (Lenz) la freine, et l'on aboutit à une vitesse limite. C'est un <strong>couplage électromécanique</strong>.</p>
+
+      <div class="data-strip">
+        <span class="data-chip"><b>U</b> = 50 mV</span><span class="data-chip"><b>a</b> = 30 cm</span><span class="data-chip"><b>R</b> = 100 mΩ</span><span class="data-chip"><b>m</b> = 50 g</span><span class="data-chip"><b>B</b> = 200 mT</span>
+      </div>
+
+      <figure class="fig wide">
+        <p class="fig-title">Dispositif (vue de dessus)</p>
+        <svg viewBox="0 0 820 430" role="img" aria-label="Rails de Laplace : barre MN, courant, champ sortant, force et vitesse">
+          <defs>
+            <marker id="r_cob" markerWidth="10" markerHeight="10" refX="7.5" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2545c4"/></marker>
+            <marker id="r_emb" markerWidth="11" markerHeight="11" refX="8" refY="5.5" orient="auto"><path d="M0,0 L11,5.5 L0,11 z" fill="#c5511d"/></marker>
+            <marker id="r_jade" markerWidth="10" markerHeight="10" refX="7.5" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f7d5b"/></marker>
+            <marker id="r_ink" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto-start-reverse"><path d="M0,0 L9,4.5 L0,9 z" fill="#4a3f36"/></marker>
+          </defs>
+          <line x1="130" y1="95" x2="770" y2="95" stroke="#201b17" stroke-width="3"/>
+          <line x1="130" y1="330" x2="770" y2="330" stroke="#201b17" stroke-width="3"/>
+          <line x1="770" y1="95" x2="806" y2="95" stroke="#201b17" stroke-width="3" stroke-dasharray="6 5"/>
+          <line x1="770" y1="330" x2="806" y2="330" stroke="#201b17" stroke-width="3" stroke-dasharray="6 5"/>
+          <line x1="130" y1="95" x2="130" y2="190" stroke="#201b17" stroke-width="3"/>
+          <line x1="130" y1="235" x2="130" y2="330" stroke="#201b17" stroke-width="3"/>
+          <circle cx="130" cy="212" r="23" fill="#fdfbf6" stroke="#201b17" stroke-width="2.6"/>
+          <text x="130" y="218" text-anchor="middle" font-family="Fraunces" font-size="19" font-weight="600" fill="#201b17">U</text>
+          <line x1="245" y1="330" x2="300" y2="330" stroke="#2545c4" stroke-width="4" marker-end="url(#r_cob)"/>
+          <line x1="300" y1="95" x2="245" y2="95" stroke="#2545c4" stroke-width="4" marker-end="url(#r_cob)"/>
+          <line x1="430" y1="95" x2="430" y2="330" stroke="#2545c4" stroke-width="5.5"/>
+          <circle cx="430" cy="95" r="5" fill="#2545c4"/><circle cx="430" cy="330" r="5" fill="#2545c4"/>
+          <text x="430" y="80" text-anchor="middle" font-family="Manrope" font-size="15" font-weight="800" fill="#152a7e">N</text>
+          <text x="430" y="352" text-anchor="middle" font-family="Manrope" font-size="15" font-weight="800" fill="#152a7e">M</text>
+          <line x1="451" y1="300" x2="451" y2="135" stroke="#2545c4" stroke-width="2.6" marker-end="url(#r_cob)"/>
+          <text x="463" y="222" font-family="Manrope" font-size="14" font-weight="700" fill="#152a7e">i</text>
+          <g>
+            <g><circle cx="610" cy="150" r="9" fill="#fdfbf6" stroke="#6a44c4" stroke-width="2"/><circle cx="610" cy="150" r="2.6" fill="#6a44c4"/></g>
+            <g><circle cx="685" cy="150" r="9" fill="#fdfbf6" stroke="#6a44c4" stroke-width="2"/><circle cx="685" cy="150" r="2.6" fill="#6a44c4"/></g>
+            <g><circle cx="758" cy="150" r="9" fill="#fdfbf6" stroke="#6a44c4" stroke-width="2"/><circle cx="758" cy="150" r="2.6" fill="#6a44c4"/></g>
+            <g><circle cx="610" cy="235" r="9" fill="#fdfbf6" stroke="#6a44c4" stroke-width="2"/><circle cx="610" cy="235" r="2.6" fill="#6a44c4"/></g>
+            <g><circle cx="685" cy="235" r="9" fill="#fdfbf6" stroke="#6a44c4" stroke-width="2"/><circle cx="685" cy="235" r="2.6" fill="#6a44c4"/></g>
+            <g><circle cx="758" cy="235" r="9" fill="#fdfbf6" stroke="#6a44c4" stroke-width="2"/><circle cx="758" cy="235" r="2.6" fill="#6a44c4"/></g>
+            <g><circle cx="648" cy="300" r="9" fill="#fdfbf6" stroke="#6a44c4" stroke-width="2"/><circle cx="648" cy="300" r="2.6" fill="#6a44c4"/></g>
+            <g><circle cx="722" cy="300" r="9" fill="#fdfbf6" stroke="#6a44c4" stroke-width="2"/><circle cx="722" cy="300" r="2.6" fill="#6a44c4"/></g>
+          </g>
+          <text x="685" y="112" text-anchor="middle" font-family="Manrope" font-size="13.5" font-weight="700" fill="#5a37ad">B (sortant)</text>
+          <line x1="436" y1="178" x2="552" y2="178" stroke="#c5511d" stroke-width="5.5" marker-end="url(#r_emb)"/>
+          <text x="494" y="167" text-anchor="middle" font-family="Manrope" font-size="14" font-weight="800" fill="#8f330e">F (Laplace)</text>
+          <line x1="436" y1="255" x2="566" y2="255" stroke="#2f7d5b" stroke-width="4.5" marker-end="url(#r_jade)"/>
+          <text x="508" y="245" text-anchor="middle" font-family="Manrope" font-size="14" font-weight="800" fill="#1f5b41">v</text>
+          <line x1="790" y1="95" x2="790" y2="330" stroke="#4a3f36" stroke-width="1.6" marker-start="url(#r_ink)" marker-end="url(#r_ink)"/>
+          <text x="800" y="218" font-family="Manrope" font-size="14" font-weight="700" fill="#4a3f36">a</text>
+          <line x1="130" y1="362" x2="430" y2="362" stroke="#8a7d6d" stroke-width="1.3" stroke-dasharray="4 3" marker-start="url(#r_ink)" marker-end="url(#r_ink)"/>
+          <text x="280" y="378" text-anchor="middle" font-family="Manrope" font-size="12.5" fill="#8a7d6d">x (abscisse de la barre)</text>
+          <line x1="58" y1="402" x2="128" y2="402" stroke="#4a3f36" stroke-width="1.8" marker-end="url(#r_ink)"/>
+          <line x1="58" y1="402" x2="58" y2="338" stroke="#4a3f36" stroke-width="1.8" marker-end="url(#r_ink)"/>
+          <text x="134" y="406" font-family="Manrope" font-size="12.5" font-weight="700" fill="#4a3f36">x</text>
+          <text x="50" y="344" text-anchor="end" font-family="Manrope" font-size="12.5" font-weight="700" fill="#4a3f36">y</text>
+          <g><circle cx="92" cy="378" r="7.5" fill="#fdfbf6" stroke="#4a3f36" stroke-width="1.6"/><circle cx="92" cy="378" r="2.2" fill="#4a3f36"/></g>
+          <text x="104" y="382" font-family="Manrope" font-size="11.5" fill="#4a3f36">z</text>
+          <text x="50" y="414" text-anchor="end" font-family="Manrope" font-size="12.5" font-weight="700" fill="#201b17">O</text>
+        </svg>
+        <figcaption>Le plan des rails est horizontal, \(\vec B\) vertical (sortant ⊙). Le courant \(i\) dans la barre engendre \(\vec F=i\,\vec a\times\vec B\) selon \(+x\) qui la propulse.</figcaption>
+      </figure>
+
+      <div class="callout methode">
+        <p class="c-head"><span class="badge">→</span>Méthode pas à pas</p>
+        <ol class="steps">
+          <li><b>À \(t=0\) :</b> le générateur impose \(i_0=U/R\). Ce courant, dans \(\vec B\), subit la force de Laplace \(F=i_0\,a\,B\) selon \(+x\). Le PFD donne \(m\ddot x=i_0\,a\,B\) : départ en <strong>mouvement uniformément accéléré</strong>.</li>
+          <li><b>Dès qu'elle bouge</b> (\(v=\dot x\)), la surface \(S=a\,x\) varie : apparaît la FEM \(e=B\,a\,v\). Par Lenz, le courant induit s'oppose au courant moteur : \(i_{\text{ind}}=-\dfrac{B\,a\,\dot x}{R}\).</li>
+          <li><b>Courant total</b> \(i_{\text{tot}}=i+i_{\text{ind}}\). La force devient \(F=i_{\text{tot}}\,a\,B\), et le PFD : \(m\ddot x=i\,a\,B-\dfrac{B^{2}a^{2}}{R}\dot x\).</li>
+          <li><b>EDO du 1ᵉʳ ordre</b> en \(v\) : \(\dot v+\dfrac{v}{\tau}=\dfrac{i\,a\,B}{m}\), résolue avec \(v(0)=0\).</li>
+          <li><b>Régime permanent :</b> \(v\to v_\ell\). La FEM \(e=B a v_\ell=U\) compense alors le générateur \(\Rightarrow\) plus de courant.</li>
+          <li><b>Bilan :</b> \(i_{\text{tot}}(t)=\dfrac{U}{R}e^{-t/\tau}\), de \(i_0\) vers 0.</li>
+        </ol>
+      </div>
+
+      <div class="keyformula">
+        <div class="kf-label">Équation du mouvement</div>
+        $$\ddot{x}+\frac{B^{2}a^{2}}{R\,m}\,\dot{x}=\frac{i\,a\,B}{m}$$
+      </div>
+
+      <div class="twocol">
+        <div class="formula"><span class="tag">Vitesse</span>$$v(t)=v_\ell\left(1-e^{-t/\tau}\right)$$<p class="fcap">\(\tau=\dfrac{R\,m}{B^{2}a^{2}}\),\quad \(v_\ell=\dfrac{U}{B\,a}\)</p></div>
+        <div class="formula"><span class="tag">Courant total</span>$$i_{\text{tot}}(t)=\frac{U}{R}\,e^{-t/\tau}$$<p class="fcap">part de \(i_0=U/R\), tend vers 0.</p></div>
+      </div>
+
+      <figure class="fig wide">
+        <p class="fig-title">Régimes transitoires</p>
+        <svg viewBox="0 0 620 240" role="img" aria-label="Vitesse croissante et courant décroissant">
+          <defs><marker id="cv_ax" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#4a3f36"/></marker></defs>
+          <text x="170" y="26" text-anchor="middle" font-family="Manrope" font-size="13" font-weight="700" fill="#1f5b41">Vitesse v(t)</text>
+          <line x1="60" y1="186" x2="60" y2="40" stroke="#4a3f36" stroke-width="1.6" marker-end="url(#cv_ax)"/>
+          <line x1="60" y1="186" x2="288" y2="186" stroke="#4a3f36" stroke-width="1.6" marker-end="url(#cv_ax)"/>
+          <text x="50" y="48" text-anchor="end" font-family="Manrope" font-size="12" fill="#4a3f36">v</text>
+          <text x="292" y="190" font-family="Manrope" font-size="12" fill="#4a3f36">t</text>
+          <line x1="60" y1="56" x2="285" y2="56" stroke="#2f7d5b" stroke-width="1.4" stroke-dasharray="5 4"/>
+          <text x="232" y="50" font-family="Manrope" font-size="12.5" font-weight="700" fill="#1f5b41">v_ℓ = U/Ba</text>
+          <path d="M60,186 C95,118 135,72 285,58" fill="none" stroke="#2f7d5b" stroke-width="3"/>
+          <line x1="118" y1="186" x2="118" y2="92" stroke="#8a7d6d" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <text x="118" y="200" text-anchor="middle" font-family="Manrope" font-size="12" fill="#8a7d6d">τ</text>
+          <text x="475" y="26" text-anchor="middle" font-family="Manrope" font-size="13" font-weight="700" fill="#8f330e">Courant i_tot(t)</text>
+          <line x1="362" y1="186" x2="362" y2="40" stroke="#4a3f36" stroke-width="1.6" marker-end="url(#cv_ax)"/>
+          <line x1="362" y1="186" x2="588" y2="186" stroke="#4a3f36" stroke-width="1.6" marker-end="url(#cv_ax)"/>
+          <text x="352" y="48" text-anchor="end" font-family="Manrope" font-size="12" fill="#4a3f36">i</text>
+          <text x="592" y="190" font-family="Manrope" font-size="12" fill="#4a3f36">t</text>
+          <path d="M362,58 C402,116 442,152 586,176" fill="none" stroke="#c5511d" stroke-width="3"/>
+          <line x1="362" y1="58" x2="586" y2="58" stroke="#8a7d6d" stroke-width="1" stroke-dasharray="3 3"/>
+          <text x="368" y="52" font-family="Manrope" font-size="12.5" font-weight="700" fill="#8f330e">i₀ = U/R</text>
+          <line x1="420" y1="186" x2="420" y2="140" stroke="#8a7d6d" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <text x="420" y="200" text-anchor="middle" font-family="Manrope" font-size="12" fill="#8a7d6d">τ</text>
+        </svg>
+        <figcaption>La barre tend vers \(v_\ell\) ; au même rythme (constante \(\tau\)), le courant total s'effondre vers zéro.</figcaption>
+      </figure>
+
+      <div class="callout retenir">
+        <p class="c-head"><span class="badge">★</span>Applications numériques</p>
+        <ul class="clean">
+          <li>\(i_0=\dfrac{U}{R}=\dfrac{0{,}050}{0{,}100}=\mathbf{0{,}5\ A}\)</li>
+          <li>\(\tau=\dfrac{R\,m}{B^{2}a^{2}}=\dfrac{0{,}100\times0{,}050}{0{,}200^{2}\times0{,}30^{2}}\approx\mathbf{1{,}4\ s}\)</li>
+          <li>\(v_\ell=\dfrac{U}{B\,a}=\dfrac{0{,}050}{0{,}200\times0{,}30}\approx\mathbf{0{,}83\ m\cdot s^{-1}}\)</li>
+        </ul>
+      </div>
+
+      <div class="formula">
+        <span class="tag">Bilan de puissance</span>
+        $$\underbrace{U\,i_{\text{tot}}}_{\text{générateur}}=\underbrace{R\,i_{\text{tot}}^{2}}_{\text{effet Joule}}+\underbrace{F\,v}_{\text{puissance mécanique}}$$
+        <p class="fcap">obtenu en multipliant l'équation du circuit \(U=R\,i_{\text{tot}}+Bav\) par \(i_{\text{tot}}\).</p>
+      </div>
+
+      <div class="callout intuition">
+        <p class="c-head"><span class="badge">i</span>Où passe l'énergie ?</p>
+        <p>Pendant le régime transitoire, le générateur fournit de l'énergie qui se partage entre <strong>chaleur</strong> (effet Joule dans \(R\)) et <strong>énergie cinétique</strong> de la barre (\(F\,v=\frac{\mathrm d}{\mathrm dt}\tfrac12 mv^{2}\)). En régime permanent, \(i_{\text{tot}}=0\) : plus de courant, donc plus de puissance Joule, plus de force, et la barre glisse à \(v_\ell\) constante (rails sans frottement). Tout s'est joué pendant le transitoire.</p>
+      </div>
+
+      <div class="callout piege">
+        <p class="c-head"><span class="badge">!</span>Le piège du « temps \(t_f\) »</p>
+        <p>Quand le courant « s'annule-t-il » ? Or \(i_{\text{tot}}=\dfrac{U}{R}e^{-t/\tau}\) tend vers 0 de façon <strong>asymptotique</strong> : il n'est jamais strictement nul. Le bon réflexe : donner la <strong>constante de temps</strong> \(\tau\approx 1{,}4\) s et préciser que le courant est négligeable après <strong>quelques \(\tau\)</strong> (\(\approx 5\tau\approx 7\) s), instant où le régime permanent est atteint.</p>
+      </div>
+    </div>
+  </section>
+  <section class="sec" id="m6">
+    <div class="wrap reveal">
+      <div class="sec-head"><span class="sec-num">1.6</span><h3 class="sec-title">Synthèse &amp; antisèche</h3></div>
+      <div class="sec-rule"></div>
+
+      <p class="lead">Tout le chapitre tient sur une page. À relire la veille de l'épreuve, formule par formule.</p>
+
+      <div class="tablewrap">
+        <table class="tbl wide">
+          <caption>Formulaire express — magnétostatique &amp; induction</caption>
+          <thead><tr><th>Thème</th><th>Formule clé</th><th>En un mot</th></tr></thead>
+          <tbody>
+            <tr><td class="rowlabel">Champ d'un fil</td><td>\(B=\dfrac{\mu_0 I}{2\pi r}\)</td><td>décroît en \(1/r\)</td></tr>
+            <tr><td class="rowlabel">Champ d'un solénoïde</td><td>\(B=\mu_0 n I\)</td><td>\(n=N/L\), uniforme dedans</td></tr>
+            <tr><td class="rowlabel">Théorème d'Ampère</td><td>\(\oint\vec B\cdot\mathrm d\vec\ell=\mu_0 I_{\text{enl}}\)</td><td>si forte symétrie</td></tr>
+            <tr><td class="rowlabel">Force de Lorentz</td><td>\(\vec F=q(\vec E+\vec v\times\vec B)\)</td><td>magnétique \(\perp\vec v\), ne travaille pas</td></tr>
+            <tr><td class="rowlabel">Force de Laplace</td><td>\(\vec F=i\,\vec\ell\times\vec B\)</td><td>\(F=i\ell B\sin\theta\)</td></tr>
+            <tr><td class="rowlabel">Rayon cyclotron</td><td>\(R=\dfrac{mv}{|q|B}\)</td><td>\(T=\dfrac{2\pi m}{|q|B}\) indép. de \(v\)</td></tr>
+            <tr><td class="rowlabel">Couple sur une spire</td><td>\(\vec\Gamma=\vec m\times\vec B\)</td><td>\(\vec m=NI\vec S\) (moteur)</td></tr>
+            <tr><td class="rowlabel">Flux</td><td>\(\Phi=BS\cos\theta\)</td><td>en weber (Wb)</td></tr>
+            <tr><td class="rowlabel">Loi de Faraday</td><td>\(e=-\dfrac{\mathrm d\Phi}{\mathrm dt}\)</td><td>« − » = Lenz</td></tr>
+            <tr><td class="rowlabel">FEM de mouvement</td><td>\(e=Bav\)</td><td>cœur des rails</td></tr>
+            <tr><td class="rowlabel">Auto-induction</td><td>\(e_L=-L\dfrac{\mathrm di}{\mathrm dt}\)</td><td>énergie \(\tfrac12 L i^2\)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout retenir">
+        <p class="c-head"><span class="badge">★</span>Les réflexes qui rapportent des points</p>
+        <ul class="clean">
+          <li><strong>Toujours un schéma</strong> avec repère et les sens fléchés de \(i\), \(\vec B\), \(\vec F\), \(\vec v\).</li>
+          <li><strong>Orientation</strong> : règle de la main droite, puis vérification physique (Lenz freine, jamais n'accélère).</li>
+          <li><strong>Induction</strong> : identifier ce qui varie (\(B\), \(S\) ou \(\theta\)), écrire \(\Phi\), dériver, appliquer Lenz pour le signe.</li>
+          <li><strong>Unités en SI</strong> avant toute application numérique (mT→T, mΩ→Ω, cm→m, g→kg).</li>
+          <li><strong>Commenter</strong> les ordres de grandeur et la cohérence du résultat : le barème en tient compte.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
+<!-- fin partie magnéto -->
+<div class="part thermo">
+  <div class="part-intro reveal">
+    <div class="pi-num">02</div>
+    <div class="wrap">
+      <p class="part-eyebrow">Partie II</p>
+      <h2 class="part-title">Thermo-<br>dynamique</h2>
+      <p class="part-lead">Comment décrire un gaz, et suivre l'énergie qu'il échange ? On le caractérise d'abord par trois nombres — pression \(P\), volume \(V\), température \(T\). On compte ensuite ce qu'il <em>reçoit</em> sous deux formes : le <strong>travail</strong> (les forces de pression) et la <strong>chaleur</strong>. Le premier principe fait le bilan ; les transformations classiques en donnent les recettes ; les cycles bouclent le tout pour fabriquer des moteurs. Le DS porte sur une compression adiabatique et sur le cycle d'Ericsson.</p>
+      <div class="part-bar"></div>
+    </div>
+  </div>
+  <section class="sec" id="t1">
+    <div class="wrap reveal">
+      <div class="sec-head"><span class="sec-num">2.1</span><h3 class="sec-title">État d'un système &amp; gaz parfait</h3></div>
+      <div class="sec-rule"></div>
+
+      <p class="lead">Un gaz contient un nombre astronomique de molécules : impossible de les suivre une à une. La thermodynamique les décrit globalement par quelques <strong>variables d'état</strong>.</p>
+
+      <div class="card">
+        <h4>Variables d'état</h4>
+        <p>L'état d'un gaz à l'équilibre est fixé par sa pression \(P\), son volume \(V\), sa température \(T\) et sa quantité de matière \(n\). On distingue :</p>
+        <ul class="clean">
+          <li>les grandeurs <strong>extensives</strong> (qui doublent si on double le système) : \(V\), \(n\), \(U\)… ;</li>
+          <li>les grandeurs <strong>intensives</strong> (indépendantes de la taille) : \(P\), \(T\), la masse volumique…</li>
+        </ul>
+      </div>
+
+      <div class="callout intuition">
+        <p class="c-head"><span class="badge">i</span>Que sont vraiment \(T\) et \(P\) ?</p>
+        <p>À l'échelle microscopique, la <strong>température</strong> mesure l'agitation des molécules : plus \(T\) est élevée, plus elles vont vite (\(\frac12 m\overline{v^2}\propto T\)). La <strong>pression</strong>, elle, est le résultat des innombrables <strong>chocs</strong> des molécules sur les parois : plus elles sont nombreuses, rapides et confinées, plus elles cognent — et plus \(P\) est grande. C'est pourquoi comprimer (\(V\downarrow\)) ou chauffer (\(T\uparrow\)) augmente la pression.</p>
+      </div>
+
+      <div class="keyformula">
+        <div class="kf-label">Équation d'état du gaz parfait</div>
+        $$P\,V=n\,R\,T$$
+        <p class="kf-cap">\(R=8{,}31\ \text{J·mol}^{-1}\text{·K}^{-1}\) — la loi reliant les quatre variables, valable pour un gaz dilué.</p>
+      </div>
+
+      <p><strong>Conversions à ne jamais oublier :</strong> \(T(\text{K})=\theta(^\circ\text{C})+273{,}15\) ; côté pression, \(1\ \text{bar}=10^{5}\ \text{Pa}\) et \(1\ \text{atm}=1{,}013\times10^{5}\ \text{Pa}\) ; côté volume, \(1\ \text{L}=10^{-3}\ \text{m}^3\).</p>
+
+      <div class="example">
+        <div class="ex-head"><span class="ex-tag"></span><span class="ex-name">Le volume molaire normal</span></div>
+        <div class="ex-body">
+          <p class="ex-step"><span class="lbl">Énoncé</span>Quel volume occupe \(n=1\) mol de gaz parfait à \(0\,^\circ\text{C}\) sous \(1\) atm ?</p>
+          <p class="ex-step"><span class="lbl">Résolution</span>On isole \(V\) dans \(PV=nRT\) : \(V=\dfrac{nRT}{P}\), avec \(T=273{,}15\) K et \(P=1{,}013\times10^{5}\) Pa.</p>
+          <p class="ex-res"><span class="lbl">Résultat</span>\(V=\dfrac{1\times8{,}31\times273}{1{,}013\times10^{5}}\approx 2{,}24\times10^{-2}\ \text{m}^3=\mathbf{22{,}4\ L}\) (le fameux volume molaire des CNTP).</p>
+        </div>
+      </div>
+
+      <details class="fold">
+        <summary>Pour aller plus loin · et le gaz réel ?</summary>
+        <div class="fold-body">
+          <p>Le modèle du gaz parfait néglige le volume propre des molécules et leurs interactions. Aux fortes pressions ou basses températures, ces effets comptent : on utilise alors des modèles correctifs comme l'équation de <strong>van der Waals</strong> \(\left(P+\frac{an^2}{V^2}\right)(V-nb)=nRT\). En prépa TI, sauf mention contraire, on reste au <strong>gaz parfait</strong>.</p>
+        </div>
+      </details>
+
+      <div class="callout piege">
+        <p class="c-head"><span class="badge">!</span>Le réflexe « kelvin »</p>
+        <p>Dans \(PV=nRT\) et dans <strong>toutes</strong> les lois de Laplace, \(T\) est <strong>obligatoirement en kelvin</strong>. Une température en °C y est une faute systématique. Ex. du DS : \(12\,^\circ\text{C}=285{,}15\) K et \(1000\,^\circ\text{C}=1273{,}15\) K.</p>
+      </div>
+    </div>
+  </section>
+  <section class="sec" id="t2">
+    <div class="wrap reveal">
+      <div class="sec-head"><span class="sec-num">2.2</span><h3 class="sec-title">Le premier principe</h3></div>
+      <div class="sec-rule"></div>
+
+      <p class="lead">C'est un grand principe de conservation : l'énergie ne se crée ni ne disparaît. Pour un gaz, elle peut entrer ou sortir sous deux formes seulement — du travail et de la chaleur.</p>
+
+      <div class="keyformula">
+        <div class="kf-label">Premier principe</div>
+        $$\Delta U = W + Q$$
+        <p class="kf-cap">La variation d'énergie interne = travail reçu + chaleur reçue. Convention : ce qui est <strong>reçu</strong> par le gaz est positif.</p>
+      </div>
+
+      <div class="card">
+        <h4>L'énergie interne U</h4>
+        <p>\(U\) regroupe toute l'énergie « microscopique » du gaz (agitation des molécules…). C'est une <strong>fonction d'état</strong> : sa variation \(\Delta U\) ne dépend que de l'état initial et de l'état final, jamais du chemin parcouru pour aller de l'un à l'autre.</p>
+      </div>
+
+      <div class="formula">
+        <span class="tag">Travail des forces de pression</span>
+        $$\delta W=-P_{\text{ext}}\,\mathrm{d}V\;\xrightarrow[\text{réversible}]{}\;W=-\!\int_{V_1}^{V_2}\!P\,\mathrm{d}V$$
+        <p class="fcap">Compression (\(V\downarrow\)) \(\Rightarrow W>0\) (gaz reçoit) ; détente (\(V\uparrow\)) \(\Rightarrow W<0\) (gaz fournit).</p>
+      </div>
+
+      <div class="callout intuition">
+        <p class="c-head"><span class="badge">i</span>Comprendre le signe du travail</p>
+        <p>Quand on <strong>comprime</strong> le gaz, c'est l'extérieur qui pousse : le gaz <em>reçoit</em> de l'énergie, \(W>0\). Quand le gaz se <strong>détend</strong>, c'est lui qui pousse le piston vers l'extérieur : il <em>cède</em> de l'énergie, \(W<0\). Le signe « − » dans \(W=-\int P\,\mathrm dV\) sert précisément à respecter cette convention « reçu = positif ».</p>
+      </div>
+
+      <div class="twocol">
+        <div class="formula">
+          <span class="tag">Chaleur</span>
+          $$Q\ \text{: transfert thermique reçu}$$
+          <p class="fcap">dépend du chemin, comme \(W\) (d'où la notation \(\delta Q\)).</p>
+        </div>
+        <div class="formula">
+          <span class="tag">Enthalpie</span>
+          $$H=U+PV\;\Rightarrow\;Q_P=\Delta H$$
+          <p class="fcap">à pression constante, la chaleur reçue \(=\Delta H\).</p>
+        </div>
+      </div>
+
+      <div class="callout retenir">
+        <p class="c-head"><span class="badge">★</span>Fonctions d'état vs grandeurs de chemin</p>
+        <ul class="clean">
+          <li>\(U\) et \(H\) sont des <strong>fonctions d'état</strong> : \(\Delta U,\Delta H\) ne dépendent que des états extrêmes.</li>
+          <li>\(W\) et \(Q\) <strong>dépendent du chemin</strong> suivi (notation \(\delta\), pas \(\mathrm d\)).</li>
+          <li>Lecture graphique : \(|W|\) est l'<strong>aire sous la courbe</strong> \(P(V)\) dans le diagramme de Clapeyron.</li>
+        </ul>
+      </div>
+
+      <div class="example">
+        <div class="ex-head"><span class="ex-tag"></span><span class="ex-name">Travail d'une détente isobare</span></div>
+        <div class="ex-body">
+          <p class="ex-step"><span class="lbl">Énoncé</span>Un gaz se détend de \(V_1=10\) L à \(V_2=25\) L sous une pression constante \(P=2\) bar. Quel travail reçoit-il ?</p>
+          <p class="ex-step"><span class="lbl">Résolution</span>À pression constante, \(W=-P\,(V_2-V_1)\), avec \(P=2\times10^{5}\) Pa et \(\Delta V=15\times10^{-3}\) m³.</p>
+          <p class="ex-res"><span class="lbl">Résultat</span>\(W=-2\times10^{5}\times15\times10^{-3}=\mathbf{-3{,}0\ kJ}\) : négatif, car en se détendant le gaz <strong>fournit</strong> du travail à l'extérieur.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="sec" id="t3">
+    <div class="wrap reveal">
+      <div class="sec-head"><span class="sec-num">2.3</span><h3 class="sec-title">Gaz parfait : \(U\), \(H\) et capacités</h3></div>
+      <div class="sec-rule"></div>
+
+      <p class="lead">Pour un gaz parfait, une simplification décisive : l'énergie interne et l'enthalpie ne dépendent <strong>que de la température</strong>. C'est ce qui rend tous les calculs possibles.</p>
+
+      <div class="twocol">
+        <div class="formula">
+          <span class="tag">1ʳᵉ loi de Joule</span>
+          $$\Delta U=n\,C_v\,\Delta T,\qquad C_v=\frac{R}{\gamma-1}$$
+          <p class="fcap">\(U\) ne dépend que de \(T\).</p>
+        </div>
+        <div class="formula">
+          <span class="tag">2ᵉ loi de Joule</span>
+          $$\Delta H=n\,C_p\,\Delta T,\qquad C_p=\frac{\gamma R}{\gamma-1}$$
+          <p class="fcap">\(H\) ne dépend que de \(T\).</p>
+        </div>
+      </div>
+
+      <div class="formula">
+        <span class="tag">Relation de Mayer &amp; coefficient \(\gamma\)</span>
+        $$C_p-C_v=R\qquad\text{et}\qquad \gamma=\frac{C_p}{C_v}$$
+        <p class="fcap">Deux équations, deux inconnues : connaître \(\gamma\) suffit à retrouver \(C_v\) et \(C_p\).</p>
+      </div>
+
+      <div class="keyidea">
+        <span class="ki-label">Conséquence puissante</span>
+        <p>Comme \(\Delta U=nC_v\Delta T\) <em>quelle que soit la transformation</em> (puisque \(U\) ne dépend que de \(T\)), on peut calculer \(\Delta U\) même pour une isobare ou une détente compliquée : seul compte l'écart de température. Idem pour \(\Delta H=nC_p\Delta T\).</p>
+      </div>
+
+      <div class="tablewrap">
+        <table class="tbl">
+          <caption>Capacités thermiques molaires selon le gaz</caption>
+          <thead><tr><th>Type de gaz</th><th>\(\gamma\)</th><th>\(C_v\)</th><th>\(C_p\)</th></tr></thead>
+          <tbody>
+            <tr><td class="rowlabel">Monoatomique (He, Ar)</td><td>\(5/3\approx1{,}67\)</td><td>\(\tfrac{3}{2}R\approx12{,}5\)</td><td>\(\tfrac{5}{2}R\approx20{,}8\)</td></tr>
+            <tr><td class="rowlabel">Diatomique (N₂, O₂, air)</td><td>\(7/5=1{,}40\)</td><td>\(\tfrac{5}{2}R\approx20{,}8\)</td><td>\(\tfrac{7}{2}R\approx29{,}1\)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="example">
+        <div class="ex-head"><span class="ex-tag"></span><span class="ex-name">Échauffement d'un gaz diatomique</span></div>
+        <div class="ex-body">
+          <p class="ex-step"><span class="lbl">Énoncé</span>On chauffe \(n=2\) mol d'air (\(\gamma=1{,}4\)) de \(T_1=300\) K à \(T_2=400\) K. Calculer \(\Delta U\) et \(\Delta H\).</p>
+          <p class="ex-step"><span class="lbl">Résolution</span>\(C_v=\dfrac{R}{\gamma-1}=\dfrac{8{,}31}{0{,}4}\approx 20{,}8\) et \(C_p=C_v+R\approx 29{,}1\) (J·mol⁻¹·K⁻¹). Puis \(\Delta U=nC_v\Delta T\), \(\Delta H=nC_p\Delta T\) avec \(\Delta T=100\) K.</p>
+          <p class="ex-res"><span class="lbl">Résultat</span>\(\Delta U\approx 2\times20{,}8\times100=\mathbf{4{,}16\ kJ}\) ; \(\Delta H\approx 2\times29{,}1\times100=\mathbf{5{,}82\ kJ}\) (et bien \(\Delta H-\Delta U=nR\Delta T\)).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="sec" id="t4">
+    <div class="wrap reveal">
+      <div class="sec-head"><span class="sec-num">2.4</span><h3 class="sec-title">Les transformations en détail</h3></div>
+      <div class="sec-rule"></div>
+
+      <p class="lead">Voici le tableau le plus important de tout le chapitre. Pour chaque transformation d'un gaz parfait : la relation entre variables, le travail \(W\) et la chaleur \(Q\) <strong>reçus</strong>, et \(\Delta U\). À connaître par cœur.</p>
+
+      <div class="tablewrap">
+        <table class="tbl wide">
+          <caption>Tableau maître — gaz parfait (grandeurs reçues)</caption>
+          <thead><tr><th>Transformation</th><th>Relation</th><th>\(W\) (reçu)</th><th>\(Q\) (reçu)</th><th>\(\Delta U\)</th></tr></thead>
+          <tbody>
+            <tr><td class="rowlabel">Isochore<br><span style="font-weight:400;color:var(--muted)">\(V=\)cste</span></td><td>\(\dfrac{P}{T}=\)cste</td><td>\(0\)</td><td>\(nC_v\Delta T\)</td><td>\(nC_v\Delta T\)</td></tr>
+            <tr><td class="rowlabel">Isobare<br><span style="font-weight:400;color:var(--muted)">\(P=\)cste</span></td><td>\(\dfrac{V}{T}=\)cste</td><td>\(-P\Delta V=-nR\Delta T\)</td><td>\(nC_p\Delta T\)</td><td>\(nC_v\Delta T\)</td></tr>
+            <tr><td class="rowlabel">Isotherme<br><span style="font-weight:400;color:var(--muted)">\(T=\)cste</span></td><td>\(PV=\)cste</td><td>\(nRT\ln\dfrac{V_1}{V_2}\)</td><td>\(-W\)</td><td>\(0\)</td></tr>
+            <tr><td class="rowlabel">Adiabatique<br><span style="font-weight:400;color:var(--muted)">\(Q=0\)</span></td><td>\(PV^{\gamma}=\)cste</td><td>\(\dfrac{P_2V_2-P_1V_1}{\gamma-1}\)</td><td>\(0\)</td><td>\(nC_v\Delta T\)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="subhead"><span class="sh-mark">▸</span>Une transformation, un exemple</p>
+      <p>Les quatre exemples ci-dessous partent presque tous du même écart \(\Delta T=100\) K, pour bien voir comment \(W\) et \(Q\) se répartissent différemment selon la transformation (gaz monoatomique, \(\gamma=5/3\), sauf l'isotherme).</p>
+
+      <div class="example">
+        <div class="ex-head"><span class="ex-tag"></span><span class="ex-name">Isochore — chauffage à volume constant</span></div>
+        <div class="ex-body">
+          <p class="ex-step"><span class="lbl">Énoncé</span>\(n=1\) mol, chauffée de \(300\) K à \(400\) K à volume constant.</p>
+          <p class="ex-step"><span class="lbl">Résolution</span>\(W=0\) (volume figé). \(\Delta U=Q=nC_v\Delta T\) avec \(C_v=\tfrac32 R\approx 12{,}5\).</p>
+          <p class="ex-res"><span class="lbl">Résultat</span>\(W=0\) ; \(Q=\Delta U\approx 1\times12{,}5\times100=\mathbf{+1{,}25\ kJ}\). Toute la chaleur sert à élever \(U\).</p>
+        </div>
+      </div>
+
+      <div class="example">
+        <div class="ex-head"><span class="ex-tag"></span><span class="ex-name">Isobare — chauffage à pression constante</span></div>
+        <div class="ex-body">
+          <p class="ex-step"><span class="lbl">Énoncé</span>Même chauffage de \(300\) K à \(400\) K, mais à pression constante.</p>
+          <p class="ex-step"><span class="lbl">Résolution</span>\(W=-nR\Delta T\) ; \(Q=nC_p\Delta T\) avec \(C_p=\tfrac52 R\approx 20{,}8\) ; \(\Delta U=nC_v\Delta T\).</p>
+          <p class="ex-res"><span class="lbl">Résultat</span>\(W\approx-0{,}83\) kJ, \(Q\approx+2{,}08\) kJ, \(\Delta U\approx+1{,}25\) kJ. On vérifie \(\Delta U=W+Q\) ✓ : ici la chaleur sert à la fois à chauffer <em>et</em> à laisser le gaz se dilater.</p>
+        </div>
+      </div>
+
+      <div class="example">
+        <div class="ex-head"><span class="ex-tag"></span><span class="ex-name">Isotherme — détente à température constante</span></div>
+        <div class="ex-body">
+          <p class="ex-step"><span class="lbl">Énoncé</span>\(n=1\) mol à \(T=300\) K, le volume double (\(V_2=2V_1\)).</p>
+          <p class="ex-step"><span class="lbl">Résolution</span>\(\Delta U=0\) (température constante). \(W=nRT\ln\dfrac{V_1}{V_2}=-nRT\ln 2\) ; \(Q=-W\).</p>
+          <p class="ex-res"><span class="lbl">Résultat</span>\(W\approx -1{,}73\) kJ, \(Q\approx +1{,}73\) kJ. Le gaz fournit du travail, exactement compensé par la chaleur reçue.</p>
+        </div>
+      </div>
+
+      <div class="example">
+        <div class="ex-head"><span class="ex-tag"></span><span class="ex-name">Adiabatique — compression sans échange de chaleur</span></div>
+        <div class="ex-body">
+          <p class="ex-step"><span class="lbl">Énoncé</span>\(n=1\) mol comprimée adiabatiquement ; la température passe de \(300\) K à \(400\) K.</p>
+          <p class="ex-step"><span class="lbl">Résolution</span>\(Q=0\), donc \(W=\Delta U=nC_v\Delta T\) avec \(C_v=\tfrac32 R\).</p>
+          <p class="ex-res"><span class="lbl">Résultat</span>\(Q=0\) ; \(W=\Delta U\approx +1{,}25\) kJ : tout le travail reçu se transforme en énergie interne (le gaz s'échauffe).</p>
+        </div>
+      </div>
+
+      <div class="formula">
+        <span class="tag">Lois de Laplace (adiabatique réversible)</span>
+        $$P\,V^{\gamma}=\text{cste}\;;\quad T\,V^{\gamma-1}=\text{cste}\;;\quad T^{\gamma}\,P^{1-\gamma}=\text{cste}$$
+        <p class="fcap">Les trois sont équivalentes ; on choisit celle qui relie les variables données.</p>
+      </div>
+
+      <details class="fold">
+        <summary>Démonstration · passer d'une loi de Laplace à l'autre</summary>
+        <div class="fold-body">
+          <p>De \(PV^{\gamma}=\)cste, on remplace \(P=\frac{nRT}{V}\) : \(\frac{nRT}{V}V^{\gamma}=nRT\,V^{\gamma-1}=\)cste, soit \(TV^{\gamma-1}=\)cste. De même \(V=\frac{nRT}{P}\) donne \(T^{\gamma}P^{1-\gamma}=\)cste.</p>
+        </div>
+      </details>
+
+      <figure class="fig">
+        <p class="fig-title">Les transformations en diagramme de Clapeyron</p>
+        <svg viewBox="0 0 470 360" role="img" aria-label="Diagramme P-V comparant les quatre transformations">
+          <defs><marker id="cl_ax" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#4a3f36"/></marker></defs>
+          <line x1="65" y1="270" x2="65" y2="40" stroke="#4a3f36" stroke-width="1.8" marker-end="url(#cl_ax)"/>
+          <line x1="65" y1="270" x2="445" y2="270" stroke="#4a3f36" stroke-width="1.8" marker-end="url(#cl_ax)"/>
+          <text x="55" y="48" text-anchor="end" font-family="Manrope" font-size="13" font-weight="700" fill="#4a3f36">P</text>
+          <text x="450" y="274" font-family="Manrope" font-size="13" font-weight="700" fill="#4a3f36">V</text>
+          <line x1="190" y1="255" x2="190" y2="70" stroke="#2f7d5b" stroke-width="2.6"/>
+          <line x1="95" y1="160" x2="335" y2="160" stroke="#b0822d" stroke-width="2.6"/>
+          <path d="M105,225 Q150,192 190,160 Q266,122 358,103" fill="none" stroke="#c5511d" stroke-width="2.8"/>
+          <path d="M150,250 Q176,202 190,160 Q208,128 252,103" fill="none" stroke="#a8222f" stroke-width="2.8"/>
+          <circle cx="190" cy="160" r="4.5" fill="#201b17"/><text x="198" y="151" font-family="Manrope" font-size="13" font-weight="800" fill="#201b17">A</text>
+          <g font-family="Manrope" font-size="12" font-weight="600" fill="#4a3f36">
+            <line x1="80" y1="312" x2="112" y2="312" stroke="#c5511d" stroke-width="3"/><text x="118" y="316">isotherme · PV=cste</text>
+            <line x1="80" y1="338" x2="112" y2="338" stroke="#b0822d" stroke-width="3"/><text x="118" y="342">isobare · P=cste</text>
+            <line x1="280" y1="312" x2="312" y2="312" stroke="#a8222f" stroke-width="3"/><text x="318" y="316">adiabatique</text>
+            <line x1="280" y1="338" x2="312" y2="338" stroke="#2f7d5b" stroke-width="3"/><text x="318" y="342">isochore · V=cste</text>
+          </g>
+        </svg>
+        <figcaption>Au point \(A\), l'<strong>adiabatique est plus pentue</strong> que l'isotherme : \(\left(\frac{\mathrm dP}{\mathrm dV}\right)_{\!\text{adia}}=\gamma\left(\frac{\mathrm dP}{\mathrm dV}\right)_{\!\text{iso}}\), et \(\gamma>1\).</figcaption>
+      </figure>
+
+      <div class="callout piege">
+        <p class="c-head"><span class="badge">!</span>Quand Laplace est-il interdit ?</p>
+        <p>Les lois de Laplace ne valent que pour une adiabatique <strong>réversible</strong>. Pour une transformation <strong>brutale / irréversible</strong>, elles sont <strong>fausses</strong> : on revient au premier principe avec \(W=-P_{\text{ext}}\,\Delta V\) (voir §2.6, question 4).</p>
+      </div>
+    </div>
+  </section>
+  <section class="sec" id="t5">
+    <div class="wrap reveal">
+      <div class="sec-head"><span class="sec-num">2.5</span><h3 class="sec-title">Clapeyron &amp; cycles</h3></div>
+      <div class="sec-rule"></div>
+
+      <p class="lead">Un cycle ramène le gaz à son état de départ : toutes les fonctions d'état y reviennent à leur valeur initiale. C'est le principe de toutes les machines thermiques.</p>
+
+      <div class="keyformula">
+        <div class="kf-label">Bilan d'un cycle</div>
+        $$W_{\text{cycle}}=-\oint P\,\mathrm{d}V=\mp\,(\text{aire})\qquad\Delta U_{\text{cycle}}=0\qquad W_{\text{cycle}}+Q_{\text{cycle}}=0$$
+      </div>
+
+      <div class="card">
+        <h4>Sens de parcours</h4>
+        <p><strong>Horaire</strong> dans le diagramme \((P,V)\) \(\Rightarrow\) cycle <strong>moteur</strong> : \(W_{\text{cycle}}<0\), le gaz <em>fournit</em> du travail. <strong>Anti-horaire</strong> \(\Rightarrow\) cycle <strong>récepteur</strong> (réfrigérateur, pompe à chaleur) : \(W_{\text{cycle}}>0\), on <em>fournit</em> du travail au gaz.</p>
+      </div>
+
+      <div class="twocol">
+        <div class="formula">
+          <span class="tag">Rendement (moteur)</span>
+          $$\rho=\frac{|W_{\text{cycle}}|}{Q_{\text{fourni}}}$$
+          <p class="fcap">utile (travail) / coûteux (chaleur reçue).</p>
+        </div>
+        <div class="formula">
+          <span class="tag">Efficacité (frigo / PAC)</span>
+          $$\text{COP}_{\text{frigo}}=\frac{Q_{\text{froid}}}{W}\;;\;\text{COP}_{\text{PAC}}=\frac{Q_{\text{chaud}}}{W}$$
+          <p class="fcap">peut dépasser 1 : on déplace de la chaleur.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h4>Le cycle de Carnot, étalon absolu</h4>
+        <p>Composé de deux isothermes et deux adiabatiques <em>réversibles</em>, c'est le cycle de meilleur rendement possible entre deux sources aux températures \(T_f\) et \(T_c\) :</p>
+        $$\rho_{\text{Carnot}}=1-\frac{T_f}{T_c}.$$
+        <p style="margin-bottom:0">Aucune machine réelle ne peut le dépasser. C'est la borne de référence.</p>
+      </div>
+
+      <figure class="fig">
+        <p class="fig-title">Cycle d'Ericsson — 2 isothermes + 2 isobares</p>
+        <svg viewBox="0 0 470 360" role="img" aria-label="Cycle d'Ericsson dans un diagramme P-V">
+          <defs>
+            <marker id="er_ax" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#4a3f36"/></marker>
+            <marker id="er_dir" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#201b17"/></marker>
+          </defs>
+          <path d="M215,240 Q150,165 115,85 L205,85 Q285,160 375,240 L215,240 Z" fill="#c5511d" fill-opacity="0.10"/>
+          <line x1="65" y1="300" x2="65" y2="40" stroke="#4a3f36" stroke-width="1.8" marker-end="url(#er_ax)"/>
+          <line x1="65" y1="300" x2="445" y2="300" stroke="#4a3f36" stroke-width="1.8" marker-end="url(#er_ax)"/>
+          <text x="55" y="48" text-anchor="end" font-family="Manrope" font-size="13" font-weight="700" fill="#4a3f36">P</text>
+          <text x="450" y="304" font-family="Manrope" font-size="13" font-weight="700" fill="#4a3f36">V</text>
+          <path d="M215,240 Q150,165 115,85" fill="none" stroke="#c5511d" stroke-width="2.8"/>
+          <path d="M115,85 L205,85" stroke="#b0822d" stroke-width="2.8"/>
+          <path d="M205,85 Q285,160 375,240" fill="none" stroke="#c5511d" stroke-width="2.8"/>
+          <path d="M375,240 L215,240" stroke="#b0822d" stroke-width="2.8"/>
+          <line x1="162" y1="180" x2="150" y2="164" stroke="#201b17" stroke-width="2" marker-end="url(#er_dir)"/>
+          <line x1="148" y1="85" x2="166" y2="85" stroke="#201b17" stroke-width="2" marker-end="url(#er_dir)"/>
+          <line x1="280" y1="150" x2="290" y2="164" stroke="#201b17" stroke-width="2" marker-end="url(#er_dir)"/>
+          <line x1="306" y1="240" x2="288" y2="240" stroke="#201b17" stroke-width="2" marker-end="url(#er_dir)"/>
+          <circle cx="215" cy="240" r="4.5" fill="#201b17"/><text x="224" y="256" font-family="Manrope" font-size="13" font-weight="800" fill="#201b17">1</text>
+          <circle cx="115" cy="85" r="4.5" fill="#201b17"/><text x="100" y="78" font-family="Manrope" font-size="13" font-weight="800" fill="#201b17">2</text>
+          <circle cx="205" cy="85" r="4.5" fill="#201b17"/><text x="213" y="78" font-family="Manrope" font-size="13" font-weight="800" fill="#201b17">3</text>
+          <circle cx="375" cy="240" r="4.5" fill="#201b17"/><text x="384" y="254" font-family="Manrope" font-size="13" font-weight="800" fill="#201b17">4</text>
+          <text x="158" y="208" font-family="Manrope" font-size="11.5" font-weight="600" fill="#8f330e">T₁ = 303 K</text>
+          <text x="298" y="138" font-family="Manrope" font-size="11.5" font-weight="600" fill="#8f330e">T₃ = 1273 K</text>
+          <text x="150" y="76" font-family="Manrope" font-size="11.5" font-weight="600" fill="#7c5a16">P₃ (haute)</text>
+          <text x="290" y="260" font-family="Manrope" font-size="11.5" font-weight="600" fill="#7c5a16">P₁ = 1 bar</text>
+          <text x="255" y="335" text-anchor="middle" font-family="Manrope" font-size="12" font-weight="700" fill="#201b17">Sens horaire → cycle moteur (W &lt; 0)</text>
+        </svg>
+        <figcaption>Isothermes en orange (\(T_1\) en bas, \(T_3\) en haut), isobares en doré. L'aire enfermée vaut \(|W_{\text{cycle}}|\).</figcaption>
+      </figure>
+
+      <div class="example">
+        <div class="ex-head"><span class="ex-tag"></span><span class="ex-name">Cycle d'Ericsson complet (exo 3 du DS)</span></div>
+        <div class="ex-body">
+          <div class="data-strip">
+            <span class="data-chip"><b>1 mol</b> air</span><span class="data-chip"><b>P₁</b>=1 bar</span><span class="data-chip"><b>T₁</b>=303 K</span><span class="data-chip"><b>T₃</b>=1273 K</span><span class="data-chip"><b>γ</b>=1,4</span><span class="data-chip"><b>α</b>=P₃/P₁=12</span>
+          </div>
+          <p class="ex-step"><span class="lbl">Énoncé</span>Quatre états : \(1(P_1,T_1)\to 2(\alpha P_1,T_1)\to 3(\alpha P_1,T_3)\to 4(P_1,T_3)\to 1\). Calculer \(W\) et \(Q\) de chaque étape, vérifier le bilan, puis le rendement avec et sans récupérateur.</p>
+          <p class="ex-step"><span class="lbl">Résolution</span>On démontre une fois le travail isotherme \(W=nRT\ln\frac{V_1}{V_2}=nRT\ln\frac{P_2}{P_1}\), puis on applique le tableau maître (\(W_{\text{isobare}}=-nR\Delta T\), \(Q_{\text{isobare}}=nC_p\Delta T\), \(Q_{\text{iso}}=-W\)).</p>
+          <div class="tablewrap" style="margin:6px 0 14px">
+            <table class="tbl wide">
+              <caption>Bilan par transformation (1 mol)</caption>
+              <thead><tr><th>Étape</th><th>Nature</th><th>\(W\) (kJ)</th><th>\(Q\) (kJ)</th></tr></thead>
+              <tbody>
+                <tr><td class="rowlabel">1 → 2</td><td>isotherme \(T_1\), compression</td><td>\(+RT_1\ln\alpha=+6{,}26\)</td><td>\(-6{,}26\)</td></tr>
+                <tr><td class="rowlabel">2 → 3</td><td>isobare \(P_3\), détente</td><td>\(-R(T_3-T_1)=-8{,}06\)</td><td>\(+C_p(T_3-T_1)=+28{,}2\)</td></tr>
+                <tr><td class="rowlabel">3 → 4</td><td>isotherme \(T_3\), détente</td><td>\(-RT_3\ln\alpha=-26{,}3\)</td><td>\(+26{,}3\)</td></tr>
+                <tr><td class="rowlabel">4 → 1</td><td>isobare \(P_1\), compression</td><td>\(+R(T_3-T_1)=+8{,}06\)</td><td>\(-28{,}2\)</td></tr>
+                <tr style="background:rgba(197,81,29,.13)"><td class="rowlabel">Cycle</td><td><b>total</b></td><td><b>\(-20{,}0\)</b></td><td><b>\(+20{,}0\)</b></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="ex-res"><span class="lbl">Résultat</span><strong>Vérification :</strong> \(\Delta U_{\text{cycle}}=0\) et \(W+Q=-20{,}0+20{,}0=0\) ✓, et \(W<0\) : cycle <strong>moteur</strong>. <strong>Sans récupérateur</strong> : \(\rho=\frac{20{,}0}{28{,}2+26{,}3}=\frac{20{,}0}{54{,}5}\approx 0{,}37\). <strong>Avec récupérateur</strong> : \(\rho=\frac{20{,}0}{26{,}3}\approx 0{,}76=1-\frac{T_1}{T_3}\) — on atteint Carnot.</p>
+        </div>
+      </div>
+
+      <div class="callout intuition">
+        <p class="c-head"><span class="badge">i</span>Le génie du récupérateur</p>
+        <p>Les deux isobares échangent des chaleurs <strong>opposées et égales</strong> (\(Q_{4\to1}=-Q_{2\to3}=-28{,}2\) kJ). Un <strong>récupérateur</strong> récupère la chaleur cédée en 4→1 pour la réinjecter en 2→3 : cette chaleur n'est plus « payée ». Il ne reste à fournir que la chaleur de l'isotherme chaude, et le rendement bondit de 0,37 à 0,76, la limite de Carnot. C'est toute l'astuce des cycles régénératifs.</p>
+      </div>
+    </div>
+  </section>
+  <section class="sec" id="t6">
+    <div class="wrap reveal">
+      <div class="sec-head"><span class="sec-num">2.6</span><h3 class="sec-title">Méthode : la compression adiabatique</h3></div>
+      <div class="sec-rule"></div>
+
+      <p class="lead">Le second exercice du DS. Une bonne occasion de manier les lois de Laplace… et de voir pourquoi elles tombent en panne dès que la transformation devient brutale.</p>
+
+      <div class="example">
+        <div class="ex-head"><span class="ex-tag"></span><span class="ex-name">Compression adiabatique réversible (exo 2)</span></div>
+        <div class="ex-body">
+          <div class="data-strip">
+            <span class="data-chip"><b>V₁</b>=2 L</span><span class="data-chip"><b>γ</b>=5/3</span><span class="data-chip"><b>P₂</b>=10 P₁</span><span class="data-chip"><b>P₁</b>=P_atm</span><span class="data-chip"><b>T₁</b>=12 °C</span>
+          </div>
+          <p class="ex-step"><span class="lbl">Énoncé</span>Un gaz parfait monoatomique est comprimé de façon adiabatique réversible jusqu'à décupler sa pression. Déterminer \(T_2\), \(V_2\) et le travail reçu.</p>
+          <p class="ex-step"><span class="lbl">① Température finale</span>Loi \(T^{\gamma}P^{1-\gamma}=\)cste, soit \(T_2=T_1\left(\frac{P_2}{P_1}\right)^{\frac{\gamma-1}{\gamma}}\). Ici \(\frac{\gamma-1}{\gamma}=\frac{2}{5}=0{,}4\), donc \(T_2=285\times10^{0{,}4}\approx \mathbf{716\ K}\;(\approx 443\,^\circ\text{C})\).</p>
+          <p class="ex-step"><span class="lbl">② Volume final</span>Loi \(PV^{\gamma}=\)cste, soit \(V_2=V_1\left(\frac{P_1}{P_2}\right)^{1/\gamma}=2\times10^{-0{,}6}\approx \mathbf{0{,}50\ L}\). (Vérif. gaz parfait : \(\frac{V_2}{V_1}=\frac{T_2}{T_1}\frac{P_1}{P_2}=2{,}51\times0{,}1\) ✓.)</p>
+          <p class="ex-step"><span class="lbl">③ Travail reçu</span>Adiabatique \(\Rightarrow Q=0\), donc \(W=\Delta U=\frac{P_2V_2-P_1V_1}{\gamma-1}\).</p>
+          <p class="ex-res"><span class="lbl">Résultat</span>\(W\approx \mathbf{+4{,}6\times10^{2}\ J}\) : positif (reçu), cohérent pour une compression qui échauffe et concentre le gaz.</p>
+        </div>
+      </div>
+
+      <div class="callout piege">
+        <p class="c-head"><span class="badge">!</span>Question 4 — et si la compression était « brutale » ?</p>
+        <p>Si la compression est <strong>brutale</strong> (irréversible) contre une pression extérieure constante \(P_{\text{ext}}=P_2\), <strong>les lois de Laplace ne s'appliquent plus</strong>. On écrit le premier principe : \(\Delta U=W=-P_2(V_2'-V_1)\), ce qui mène à un état final <em>différent</em> :
+        $$T_2'=T_1\,\frac{C_v+10R}{C_p}\approx \mathbf{1311\ K},\qquad W_{\text{brutal}}\approx \mathbf{+1{,}1\ kJ}.$$</p>
+        <p style="margin-bottom:0"><strong>Commentaire :</strong> la voie brutale fournit <em>plus</em> de travail et échauffe bien davantage le gaz (1311 K contre 716 K). L'irréversibilité a un coût énergétique — elle s'accompagne d'une création d'entropie (voir l'ouverture ci-dessous).</p>
+      </div>
+    </div>
+  </section>
+  <section class="sec" id="t7">
+    <div class="wrap reveal">
+      <div class="sec-head"><span class="sec-num">2.7</span><h3 class="sec-title">Ouverture : 2ᵈ principe &amp; entropie</h3></div>
+      <div class="sec-rule"></div>
+
+      <div class="keyidea">
+        <span class="ki-label">Bonus · hors-DS</span>
+        <p>Cette section dépasse le cadre strict du DS (qui n'utilise que le premier principe). Elle est là pour <strong>comprendre pourquoi</strong> une transformation brutale « coûte » plus cher — un excellent atout de culture pour la suite.</p>
+      </div>
+
+      <p>Le premier principe dit que l'énergie se conserve, mais il n'interdit pas l'absurde : une tasse de café qui se réchaufferait toute seule respecterait \(\Delta U=W+Q\) ! Il manque une règle qui fixe le <strong>sens</strong> des évolutions. C'est le second principe, et son arbitre est une nouvelle fonction d'état : l'<strong>entropie</strong> \(S\).</p>
+
+      <div class="keyformula">
+        <div class="kf-label">Second principe</div>
+        $$\mathrm{d}S=\frac{\delta Q_{\text{rév}}}{T}\qquad\text{et}\qquad \Delta S_{\text{univers}}\ge 0$$
+        <p class="kf-cap">L'entropie d'un système isolé ne peut que croître ; elle est constante si (et seulement si) tout est réversible.</p>
+      </div>
+
+      <div class="callout intuition">
+        <p class="c-head"><span class="badge">i</span>Ce que mesure l'entropie</p>
+        <p>L'entropie quantifie le <strong>désordre</strong> microscopique, ou le nombre de façons d'arranger les molécules pour un même état macroscopique. Un gaz qui se détend occupe plus de volume : plus de « places » possibles, donc plus d'entropie. Les évolutions spontanées vont toujours vers <em>plus</em> de désordre — d'où la flèche du temps.</p>
+      </div>
+
+      <div class="formula">
+        <span class="tag">Variation d'entropie d'un gaz parfait</span>
+        $$\Delta S=nC_v\ln\frac{T_2}{T_1}+nR\ln\frac{V_2}{V_1}=nC_p\ln\frac{T_2}{T_1}-nR\ln\frac{P_2}{P_1}$$
+        <p class="fcap">\(S\) étant une fonction d'état, on peut la calculer par <em>n'importe quel</em> chemin réversible reliant les deux états.</p>
+      </div>
+
+      <div class="card">
+        <h4>Inégalité de Clausius &amp; entropie créée</h4>
+        <p>Pour une transformation réelle entre deux états, \(\displaystyle \Delta S\ge \int\frac{\delta Q}{T_{\text{ext}}}\), avec égalité si la transformation est réversible. On écrit \(\Delta S=S_{\text{échangée}}+S_{\text{créée}}\), où l'<strong>entropie créée</strong> \(S_{\text{créée}}\ge 0\) mesure l'irréversibilité (frottements, brutalité, mélange…).</p>
+      </div>
+
+      <div class="callout retenir">
+        <p class="c-head"><span class="badge">★</span>Le lien avec le DS</p>
+        <ul class="clean">
+          <li>Une adiabatique <strong>réversible</strong> a \(\delta Q=0\) <em>et</em> \(S_{\text{créée}}=0\) : elle est <strong>isentropique</strong> (\(\Delta S=0\)). C'est le cas idéal de l'exo 2.</li>
+          <li>La compression <strong>brutale</strong>, elle, crée de l'entropie (\(\Delta S>0\)) : voilà la traduction rigoureuse de son « coût » supplémentaire en travail et en échauffement.</li>
+          <li>Le rendement de Carnot \(\rho=1-\frac{T_f}{T_c}\) est précisément la limite imposée par le second principe à tout moteur.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
+<!-- fin partie thermo -->
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="ff">« Comprendre le pourquoi, pas seulement le comment. »</p>
+    <p>Fiche magistrale · <b>Magnétostatique &amp; Thermodynamique</b> · Prépa TI 1ʳᵉ année<br>
+    La veille de l'épreuve : relis les encadrés <b>★ À retenir</b>, les <b>tableaux maîtres</b> et refais les exemples sans regarder. Bon courage !</p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+  document.documentElement.classList.add('js');
+  renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:true},{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});
+
+  var pb=document.getElementById('pb'),topbar=document.getElementById('topbar'),tbcur=document.getElementById('tbcur'),totop=document.getElementById('totop');
+  var navLinks=Array.prototype.slice.call(document.querySelectorAll('.sidenav a'));
+  var titleMap={};
+  navLinks.forEach(function(a){titleMap[a.getAttribute('href').slice(1)]=a.textContent.trim();});
+
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight, y=h.scrollTop;
+    pb.style.width=(max>0?(y/max*100):0)+'%';
+    if(y>520){topbar.classList.add('visible');totop.classList.add('visible');}else{topbar.classList.remove('visible');totop.classList.remove('visible');}
+    var secs=document.querySelectorAll('section.sec[id]'),cur=null;
+    for(var i=0;i<secs.length;i++){if(secs[i].getBoundingClientRect().top<=150)cur=secs[i].id;}
+    if(cur){
+      navLinks.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+cur);});
+      if(titleMap[cur])tbcur.innerHTML='<b>'+titleMap[cur]+'</b>';
+    }
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',onScroll);
+  totop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0.08,rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+  }else{document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});}
+  onScroll();
+</script>
+</body>
+</html>
